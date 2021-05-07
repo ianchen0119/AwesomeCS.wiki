@@ -5,6 +5,7 @@
 ## 進入正題
 
 ![](https://i.imgur.com/Da31cUs.png)
+
 Shell 是一套能夠監聽使用者命令、解析命令再告知作業系統核心完成命令 (System call) 的工具。
 因為這套工具是利用 OS kernel 提供的函式完成作業的，所以可以把它想像成 OS kernel 的外殼。
 ### Shell 的基本操作
