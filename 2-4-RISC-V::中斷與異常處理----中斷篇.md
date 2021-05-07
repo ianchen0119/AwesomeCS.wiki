@@ -68,7 +68,9 @@ RISC-V 架構有規定，系統平台必須要有一個計時器。並且，該�
 > 異常不能被屏蔽，但是中斷可以。
 
 RISC-V 定義了 MIE Register ，讓它可以控制中斷的屏蔽。
+
 ![MIE](https://i.imgur.com/NsRJ6CF.png)
+
 以 MEIE 為例，
 - 字首 `M` 代表 Machine Mode ，字首若是 `U` 及 `S` 則代表 `User Mode`、 `Supervisor Mode` 。
 - 第二個字母 `E` 代表 `External Interrupt` ，字母若是 `T` 、 `S` 則代表 `Timer Interrupt` 以及 `Software Interrupt` 。
