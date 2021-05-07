@@ -87,7 +87,9 @@ RISC-V 定義了 MIP Register ，可以用來查詢中斷的等待狀態。
 > External > Software > Timer
 ### 中斷嵌套
 中斷嵌套的概念有點像是，進中斷 A 時又產生了中斷 B ，為了幫助讀者，筆者在這邊附上作業系統層的 Nested Interrupt 概念圖:
+
 ![](https://i.imgur.com/sqQa2BB.jpg)
+
 不過， RISC-V 因為硬體的設計並不支援中斷嵌套，原因如下:
 - 進入異常時， mstatus 的 MIE 域會被更新為 0 ，代表中斷被關閉，處理器直到中斷退出前不會處理新的中斷請求。
 
