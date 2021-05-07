@@ -50,6 +50,7 @@ External Interrupt 是指源自處理器外部造成的中斷，像是 UART 、 
 通常，因為有多個外部設備，在處理器外面會有一個控制器先將外部的中斷請求做預處理，等到處理完成後，若處理器沒有關閉 Interrupt 的功能，處理器才會真正執行中斷。這個外部控制器叫做: Programmable Interrupt Controller 。此外， RISC-V 也定義了 Platform Level Interrupt ，細節會在文章的後面補充。
 > 補充:
 > RISC-V 架構對中斷的定義保留了很大的空間，以 mcause register 為例，在 Interrupt 的定義上， Exception Code >= 12 都是被保留的，方便進行擴充。
+>
 > ![mcause](https://i.imgur.com/zmuknQr.png)
 
 ### Timer Interrupt
