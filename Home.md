@@ -1,1 +1,115 @@
-Welcome to the AwesomeCS wiki!
+# 計算機科學之美::序
+
+大家好，我是 Ian ，在前兩年的鐵人賽我都是以 Modern Web 主題參賽，今年我想嘗試往不同領域發展，最後就把題目訂為:**計算機科學之美**了。
+
+## 緣起
+在 2020 年底，隨著推甄告一段落，閒來無事的我看到了一個有趣的東西:由金門大學資工系陳鍾誠教授開源的作業系統專案: [mini risc-v os](https://github.com/cccriscv/mini-riscv-os/blob/master/01-HelloOs/Makefile) 以及麻省理工學院開發的 xv6 os 。
+在嘗試閱讀專案原始碼時，我發現自己對計算機科學領域的認知與 C 語言程式能力都有嚴重的不足。
+Jserv 也曾說過本科生的定義:
+> 本科生必須有實力足夠的，否則本科生與非本科生無異。
+
+我想，這世界上最可怕的事情莫過於**知道自己的不足卻坐以待斃**。
+就算自己在大學時並不是正資工系也不能作為逃避的藉口，因此我買了幾本書並參考大量文獻，在空閒時研讀、整理成筆記，實踐 [Teach Yourself Computer Science](https://teachyourselfcs.com/) 的精神。
+
+## 主題
+本系列文名為**計算機科學之美**，所以它包含了非常廣大的領域，主要應該包含了:
+- 數位邏輯: 邏輯閘、數值系統、補數概念。
+- 計算機組織: 流水線、 CPU 快取、 MMIO 、中斷與異常、冒險 (hazards) 、組合語言。
+- 作業系統: 中斷、排程、內文交換、執行緒、檔案系統...。
+- 資工人必須會用的基本工具: `gdb`, `Makefile`, `gcc`, `vim`, `git` 等。
+
+其中，**作業系統**是一門高階的 CS 學科。我想，比起直接閱讀，修讀過資結演算法和計算機概論、計算機組織後再來研讀會有更深的感觸。
+本系列文會圍繞在 RISC-V 上建構，介紹導讀作業系統原始碼所需要的工具、 RISC-V ISA 介紹、作業系統原始碼導讀，在介紹 RISC-V 以及計算機組織的相關知識時也會用到 [rv32emu-next](https://github.com/sysprog21/rv32emu-next) 的原始碼方便解說。筆者會盡力在 30 天中將 RISC-V 處理器的相關必備知識一併整理給各位。
+
+## 受眾
+
+目標讀者需要有三個條件:
+- 熟悉 C 語言:
+    - 指標操作
+    - 前置處理器
+    - C 語言的物件導向
+    > 不會也沒關係，筆者還有另外一個專門介紹 C 語言的系列文。
+- 喜愛計算機科學並對其有一定的認知
+- 知道如何利用 Google
+
+## 課程強度
+為了讓讀者搞懂作業系統原理，本系列文針對性的收錄了 CS 學科的必要知識。
+筆者在本系列文大量參考了國內外大學的 CS 素材，我想該系列文的強度會大約等同於資工系大三大四的選修課程。
+
+## 目錄
+
+本系列文採取**先理論後實作**的策略，先補足計算機科學的基本知識，再探討作業系統設計並嘗試研讀開源專案的原始碼。
+
+### 知己知彼百戰百勝
+學習 System programming 以及 Operation system 之前，我們需要對計算機有更進一步的認知:
+- [一此搞懂 ISA、CISC 與 RISC (還沒寫)](#)
+- [數值系統與補數(還沒寫)](#)
+- [關於計算機，你必須知道的事 -- CPU 快取(未完成)](https://hackmd.io/D-7KzOF2TPa61nWcElUguA)
+- [Virtio 介紹]()
+- [透過數位邏輯電路學習 Bitwise 操作](https://hackmd.io/WtXV41NEThaM-vJawcAIgw)
+- [透過 RISC-V 模擬器搞懂指令管線化](https://hackmd.io/PTM5GmjHSJqoEaRAJZOi0A)
+- [淺談分支預測與 Hazards 議題](https://hackmd.io/4nd4AseqSredNhBjai7XCA)
+- [IEEE-754 與浮點數運算](https://hackmd.io/pbaeTiXoS5KS2gFSL_2kAA)
+- [彙編器與連結器(上)](https://hackmd.io/GCj9djsmTIez-ZmeezZMPA)
+- [彙編器與連結器(下)(未完成)](https://hackmd.io/kkIIBN-5Qg-7bYCzxWZfag)
+
+### ISA 是什麼?能吃嗎?
+RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度，相比 ARM 以及 MIPS ，是更容易學習的 ISA ，本系列文將利用 RISC-V 讓讀者對計算機組織有更**深入**的暸解。
+- [RISC-V::RV32I 指令介紹(未完成)](https://hackmd.io/MMRVUomXRz2psyxD4ra_Xg)
+- [RISC-V::關於基本暫存器(還沒寫)](#)
+- [RISC-V::中斷與異常處理 -- 異常篇](https://hackmd.io/mlhZ99mPSbO_BctXnAkL6g)
+- [RISC-V::中斷與異常處理 -- 中斷篇](https://hackmd.io/wQaFKvmeRQOfgc7NnY2BNA)
+- [RISC-V::中斷與異常處理 -- PLIC 介紹(還沒寫)](#)
+- [ARM:: 架構與指令](https://hackmd.io/3mJhnT5VS_SqODRDjcw8RA)
+- [窺探 ISA 的精妙設計](https://hackmd.io/jS97WrrVQySmrS4HNH51vQ)
+
+### 必須要會的實用工具
+受到微中子的[拯救資工系學生的基本素養](https://ithelp.ithome.com.tw/users/20103745/ironman/3078)影響，我也整理了一些文章來教大家資工人必須要會的基本工具。
+- Linux | Unix 開發環境安裝
+- GNU Debugger
+- [GNU Compiler Collection](https://hackmd.io/YbA4HYeyTHimteewURACEA)
+- Valgrind
+- Git
+- Makefile
+- [Vim](https://hackmd.io/OcqEk8aIQ4GvIACIiOa8nQ)
+- [善用 Linux Programmer's Manual](https://hackmd.io/ghXluyRHQ3SZYmAfPE8STw)
+
+### 學習作業系統，從自幹開始!
+
+- [教練，我想自幹作業系統!](https://hackmd.io/e42VNB4JRXq-F0LjIr17aQ)
+- [UNIX、BSD 與 Linux 的愛恨情仇](https://hackmd.io/M0iCNcNTSJq6XEs9RB-ELA)
+- [作業系統:: Hello, OS!](https://hackmd.io/NMK3d_65ToGW3CJzMk5sww)
+- [作業系統::中斷與異常](https://hackmd.io/aU3Z8Km2RJaeNZpsJKViZQ)
+- [作業系統::學習內文交換](https://hackmd.io/Q3upHTdDTzmxn7x968yNeQ)
+- [作業系統::關於任務排程(還沒寫)](#)
+- [作業系統:: Shell(未完成)](https://hackmd.io/VzLjKRymTri-Y6Fih0OZsw)
+- [作業系統::淺談檔案系統](https://hackmd.io/c3tT7MH6RsWbfwpbukYbSw)
+- [作業系統:: Microkernel(還沒寫)](#)
+    > [link](https://hackmd.io/@sysprog/microkernel-design)
+    > [link](https://groups.google.com/g/comp.os.minix/c/wlhw16QWltI?pli=1)
+
+### 番外篇::[並行程式設計 (使用 C 語言)](https://hackmd.io/wrLg8NuuQkSl-QjPehUVLA)
+之前修讀學校開的作業系統時，因為作業要求，用了 Node.js 寫一個非常基礎的多執行緒程式，筆者自認為沒有**真正的搞懂**多執行緒。
+剛好藉由這次機會，可以學習多執行緒的同步問題以及使用 POSIX Thread 開發多執行緒程式。
+## 推薦教材
+
+- [「你所不知道的 C 語言」系列講座](https://hackmd.io/@sysprog/c-programming?type=view)
+- [成大資工 wiki](http://wiki.csie.ncku.edu.tw/)
+- [交大 OCW](https://ocw.nctu.edu.tw/course.php)
+- [陳鍾誠的網站](http://ccckmit.wikidot.com/)
+- [cplusplus.com](http://www.cplusplus.com/)
+- [nctuos](https://grasslab.github.io/osdi/en/labs/lab7.html)
+
+## 好文分享
+
+- [我應該怎麼快速掌握 C 語言專案架構](https://hackmd.io/@chenishi/HJlN9J5iQ?type=view)
+
+## 關於我
+- [AwesomeCS](https://www.facebook.com/AwesomeCS-100681602024246/) 站長
+- Deno.tw 版主
+- COSCUP 2021 IT Team lead
+- SITCON 講者
+- 熱愛計算機科學，略懂網頁全端開發、網頁安全、區塊鏈，目前嘗試將觸角延伸到系統程式上，希望在進入職場前具備垂直整合的能力。
+- 因為興趣接觸全端開發以及系統程式，卻準備做 5G 研究的北七。
+
+文章相關問題或勘誤歡迎留言或是發信到我的信箱: `ychen.desl@gmail.com` 。
