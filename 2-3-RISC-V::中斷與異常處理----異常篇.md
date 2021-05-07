@@ -74,7 +74,9 @@
 2.  更新 CSR Register (mcause)
     在 RISC-V 架構中有定義:
     當進入異常時硬體會更新 mcause register 的值，開發者可以透過軟體去讀取 mcause 以分析造成異常的具體原因。
+
     ![](https://i.imgur.com/zmuknQr.png)
+
     > mcause 的最高位 (MSB) 用來記錄是否為 interrupt ，其餘 31 位都用來表示異常編號。
 3.  更新 CSR Register (mepc)
     mepc Register 被用來存放跳入 Trap 前 PC 指向的指令位址，待異常處理結束後， PC 會將 mepc 存放的指令位址讀入並開始執行。
