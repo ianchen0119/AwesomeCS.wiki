@@ -78,7 +78,9 @@ RISC-V 定義了 MIE Register ，讓它可以控制中斷的屏蔽。
 -  第四個字母 `E`  代表 `Enable` 。
 ### 中斷等待
 RISC-V 定義了 MIP Register ，可以用來查詢中斷的等待狀態。
+
 ![MIP](https://i.imgur.com/UarSrCA.png)
+
 以 MEIP 為例，
 - 字首 `M` 代表 Machine Mode ，字首若是 `U` 及 `S` 則代表 `User Mode`、 `Supervisor Mode` 。
 - 第二個字母 `E` 代表 `External Interrupt` ，字母若是 `T` 、 `S` 則代表 `Timer Interrupt` 以及 `Software Interrupt` 。
