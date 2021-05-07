@@ -83,7 +83,7 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 - [作業系統::關於任務排程(還沒寫)](#)
 - [作業系統:: Shell(未完成)](https://hackmd.io/VzLjKRymTri-Y6Fih0OZsw)
 - [作業系統::淺談檔案系統](https://hackmd.io/c3tT7MH6RsWbfwpbukYbSw)
-- [作業系統 :: 軟體與硬體的距離](#)
+- [作業系統::軟體與硬體的距離](#)
 - [作業系統:: Microkernel(還沒寫)](#)
     > [link](https://hackmd.io/@sysprog/microkernel-design)
     > [link](https://groups.google.com/g/comp.os.minix/c/wlhw16QWltI?pli=1)
