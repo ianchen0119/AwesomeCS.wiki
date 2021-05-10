@@ -1,3 +1,6 @@
+
+![](https://i.imgur.com/4z8l73k.png)
+
 Welcome to AwesomeCS wiki page, this wiki is established by Ian Chen, cause Ian hopes all you guys can know deeper about Computer Science via this wiki page.
 
 > 此 Wiki 尚在構建中，構建進度可以參考 [AwesomeCS/issues/1](https://github.com/ianchen0119/AwesomeCS/issues/1) 。
