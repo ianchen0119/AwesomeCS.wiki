@@ -1,6 +1,6 @@
-# 計算機科學之美::序
+Welcome to AwesomeCS wiki page, this wiki is established by Ian Chen, cause Ian hopes all you guys can know deeper about Computer Science via this wiki page.
 
-大家好，我是 Ian ，在前兩年的鐵人賽我都是以 Modern Web 主題參賽，今年我想嘗試往不同領域發展，最後就把題目訂為:**計算機科學之美**了。
+> 此 Wiki 尚在構建中，構建進度可以參考 [AwesomeCS/issues/1](https://github.com/ianchen0119/AwesomeCS/issues/1) 。
 
 ## 緣起
 在 2020 年底，隨著推甄告一段落，閒來無事的我看到了一個有趣的東西:由金門大學資工系陳鍾誠教授開源的作業系統專案: [mini risc-v os](https://github.com/cccriscv/mini-riscv-os/blob/master/01-HelloOs/Makefile) 以及麻省理工學院開發的 xv6 os 。
@@ -32,10 +32,6 @@ Jserv 也曾說過本科生的定義:
 - 喜愛計算機科學並對其有一定的認知
 - 知道如何利用 Google
 
-## 課程強度
-為了讓讀者搞懂作業系統原理，本系列文針對性的收錄了 CS 學科的必要知識。
-筆者在本系列文大量參考了國內外大學的 CS 素材，我想該系列文的強度會大約等同於資工系大三大四的選修課程。
-
 ## 目錄
 
 本系列文採取**先理論後實作**的策略，先補足計算機科學的基本知識，再探討作業系統設計並嘗試研讀開源專案的原始碼。
@@ -54,13 +50,12 @@ Jserv 也曾說過本科生的定義:
 
 ### ISA 是什麼?能吃嗎?
 RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度，相比 ARM 以及 MIPS ，是更容易學習的 ISA ，本系列文將利用 RISC-V 讓讀者對計算機組織有更**深入**的暸解。
-- [RISC-V::RV32I 指令介紹(未完成)](https://hackmd.io/MMRVUomXRz2psyxD4ra_Xg)
-- [RISC-V::關於基本暫存器(還沒寫)](#)
-- [RISC-V::中斷與異常處理 -- 異常篇](https://hackmd.io/mlhZ99mPSbO_BctXnAkL6g)
-- [RISC-V::中斷與異常處理 -- 中斷篇](https://hackmd.io/wQaFKvmeRQOfgc7NnY2BNA)
-- [RISC-V::中斷與異常處理 -- PLIC 介紹(還沒寫)](#)
-- [ARM:: 架構與指令](https://hackmd.io/3mJhnT5VS_SqODRDjcw8RA)
-- [窺探 ISA 的精妙設計](https://hackmd.io/jS97WrrVQySmrS4HNH51vQ)
+- [RISC-V::RV32I 指令介紹](https://github.com/ianchen0119/AwesomeCS/wiki/2-1-RISC-V::RV32I-%E6%8C%87%E4%BB%A4%E4%BB%8B%E7%B4%B9)
+- [RISC-V::關於基本暫存器](https://github.com/ianchen0119/AwesomeCS/wiki/2-2-RISC-V::%E9%97%9C%E6%96%BC%E5%9F%BA%E6%9C%AC%E6%9A%AB%E5%AD%98%E5%99%A8)
+- [RISC-V::中斷與異常處理 -- 異常篇](https://github.com/ianchen0119/AwesomeCS/wiki/2-3-RISC-V::%E4%B8%AD%E6%96%B7%E8%88%87%E7%95%B0%E5%B8%B8%E8%99%95%E7%90%86----%E7%95%B0%E5%B8%B8%E7%AF%87)
+- [RISC-V::中斷與異常處理 -- 中斷篇](https://github.com/ianchen0119/AwesomeCS/wiki/2-4-RISC-V::%E4%B8%AD%E6%96%B7%E8%88%87%E7%95%B0%E5%B8%B8%E8%99%95%E7%90%86----%E4%B8%AD%E6%96%B7%E7%AF%87)
+- [RISC-V::中斷與異常處理 -- PLIC 介紹](https://github.com/ianchen0119/AwesomeCS/wiki/2-5-RISC-V::%E4%B8%AD%E6%96%B7%E8%88%87%E7%95%B0%E5%B8%B8%E8%99%95%E7%90%86----PLIC-%E4%BB%8B%E7%B4%B9)
+- [窺探 ISA 的精妙設計](https://github.com/ianchen0119/AwesomeCS/wiki/2-6-%E7%AA%BA%E6%8E%A2-ISA-%E7%9A%84%E7%B2%BE%E5%A6%99%E8%A8%AD%E8%A8%88)
 
 ### 必須要會的實用工具
 受到微中子的[拯救資工系學生的基本素養](https://ithelp.ithome.com.tw/users/20103745/ironman/3078)影響，我也整理了一些文章來教大家資工人必須要會的基本工具。
