@@ -121,6 +121,7 @@
 如果以指令管線化的技術實現，第一個指令仍會耗費 `4ms` ，之後每 `1ms` 便能完成一條指令。
 
 ![5-stage pinpline](https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/5_Stage_Pipeline.svg/400px-5_Stage_Pipeline.svg.png)
+
 上圖為一個 5 級流水線的示意圖，我們可以清楚的看到在 `Clock Cycle = 2` 時，指令 1 已經進入解碼階段 (ID)，而讀取指令的電路也沒閒著，已經準備將指令 2 從記憶體讀進處理器了。
 ### 管線越長越好嗎?
 
