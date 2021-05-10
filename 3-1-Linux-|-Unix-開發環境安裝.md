@@ -1,3 +1,0 @@
-## WSL
-
-## Virtual Machine
