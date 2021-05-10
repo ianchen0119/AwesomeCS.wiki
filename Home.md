@@ -80,13 +80,11 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 - [作業系統::淺談檔案系統](https://hackmd.io/c3tT7MH6RsWbfwpbukYbSw)
 - [作業系統::軟體與硬體的距離](#)
 - [作業系統:: Microkernel(還沒寫)](#)
-    > [link](https://hackmd.io/@sysprog/microkernel-design)
-    > [link](https://groups.google.com/g/comp.os.minix/c/wlhw16QWltI?pli=1)
 
 ### 番外篇::[並行程式設計 (使用 C 語言)](https://hackmd.io/wrLg8NuuQkSl-QjPehUVLA)
 之前修讀學校開的作業系統時，因為作業要求，用了 Node.js 寫一個非常基礎的多執行緒程式，筆者自認為沒有**真正的搞懂**多執行緒。
 剛好藉由這次機會，可以學習多執行緒的同步問題以及使用 POSIX Thread 開發多執行緒程式。
-## 推薦教材
+## 推薦教材 & 好文分享
 
 - [「你所不知道的 C 語言」系列講座](https://hackmd.io/@sysprog/c-programming?type=view)
 - [成大資工 wiki](http://wiki.csie.ncku.edu.tw/)
@@ -94,9 +92,6 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 - [陳鍾誠的網站](http://ccckmit.wikidot.com/)
 - [cplusplus.com](http://www.cplusplus.com/)
 - [nctuos](https://grasslab.github.io/osdi/en/labs/lab7.html)
-
-## 好文分享
-
 - [我應該怎麼快速掌握 C 語言專案架構](https://hackmd.io/@chenishi/HJlN9J5iQ?type=view)
 
 ## 關於我
