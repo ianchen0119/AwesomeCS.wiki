@@ -42,15 +42,15 @@ Jserv 也曾說過本科生的定義:
 
 ### 知己知彼百戰百勝
 學習 System programming 以及 Operation system 之前，我們需要對計算機有更進一步的認知:
-- [一此搞懂 ISA、CISC 與 RISC (還沒寫)](#)
-- [數值系統與補數(還沒寫)](#)
-- [關於計算機，你必須知道的事 -- CPU 快取(未完成)](https://hackmd.io/D-7KzOF2TPa61nWcElUguA)
-- [透過數位邏輯電路學習 Bitwise 操作](https://hackmd.io/WtXV41NEThaM-vJawcAIgw)
-- [透過 RISC-V 模擬器搞懂指令管線化](https://hackmd.io/PTM5GmjHSJqoEaRAJZOi0A)
-- [淺談分支預測與 Hazards 議題](https://hackmd.io/4nd4AseqSredNhBjai7XCA)
-- [IEEE-754 與浮點數運算](https://hackmd.io/pbaeTiXoS5KS2gFSL_2kAA)
-- [彙編器與連結器(上)](https://hackmd.io/GCj9djsmTIez-ZmeezZMPA)
-- [彙編器與連結器(下)(未完成)](https://hackmd.io/kkIIBN-5Qg-7bYCzxWZfag)
+- [一此搞懂 ISA、CISC 與 RISC](https://github.com/ianchen0119/AwesomeCS/wiki/1-1-%E4%B8%80%E6%AD%A4%E6%90%9E%E6%87%82-ISA%E3%80%81CISC-%E8%88%87-RISC)
+- [數值系統與補數](https://github.com/ianchen0119/AwesomeCS/wiki/1-2-%E6%95%B8%E5%80%BC%E7%B3%BB%E7%B5%B1%E8%88%87%E8%A3%9C%E6%95%B8)
+- [關於計算機，你必須知道的事 -- CPU 快取](https://github.com/ianchen0119/AwesomeCS/wiki/1-3-%E9%97%9C%E6%96%BC%E8%A8%88%E7%AE%97%E6%A9%9F%EF%BC%8C%E4%BD%A0%E5%BF%85%E9%A0%88%E7%9F%A5%E9%81%93%E7%9A%84%E4%BA%8B----CPU-%E5%BF%AB%E5%8F%96)
+- [透過數位邏輯電路學習 Bitwise 操作](https://github.com/ianchen0119/AwesomeCS/wiki/1-4-%E9%80%8F%E9%81%8E%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E9%9B%BB%E8%B7%AF%E5%AD%B8%E7%BF%92-Bitwise-%E6%93%8D%E4%BD%9C)
+- [透過 RISC-V 模擬器搞懂指令管線化](https://github.com/ianchen0119/AwesomeCS/wiki/1-5-%E9%80%8F%E9%81%8E-RISC-V-%E6%A8%A1%E6%93%AC%E5%99%A8%E6%90%9E%E6%87%82%E6%8C%87%E4%BB%A4%E7%AE%A1%E7%B7%9A%E5%8C%96)
+- [淺談分支預測與 Hazards 議題](https://github.com/ianchen0119/AwesomeCS/wiki/1-6-%E6%B7%BA%E8%AB%87%E5%88%86%E6%94%AF%E9%A0%90%E6%B8%AC%E8%88%87-Hazards-%E8%AD%B0%E9%A1%8C)
+- [IEEE-754 與浮點數運算](https://github.com/ianchen0119/AwesomeCS/wiki/1-7-IEEE-754-%E8%88%87%E6%B5%AE%E9%BB%9E%E6%95%B8%E9%81%8B%E7%AE%97)
+- [彙編器與連結器(上)](https://github.com/ianchen0119/AwesomeCS/wiki/1-8-%E5%BD%99%E7%B7%A8%E5%99%A8%E8%88%87%E9%80%A3%E7%B5%90%E5%99%A8(%E4%B8%8A))
+- [彙編器與連結器(下)](https://github.com/ianchen0119/AwesomeCS/wiki/1-9-%E5%BD%99%E7%B7%A8%E5%99%A8%E8%88%87%E9%80%A3%E7%B5%90%E5%99%A8(%E4%B8%8B))
 
 ### ISA 是什麼?能吃嗎?
 RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度，相比 ARM 以及 MIPS ，是更容易學習的 ISA ，本系列文將利用 RISC-V 讓讀者對計算機組織有更**深入**的暸解。
