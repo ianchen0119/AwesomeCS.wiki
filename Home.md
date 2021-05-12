@@ -77,11 +77,11 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 - [作業系統:: Hello, OS!](https://hackmd.io/NMK3d_65ToGW3CJzMk5sww)
 - [作業系統::中斷與異常](https://hackmd.io/aU3Z8Km2RJaeNZpsJKViZQ)
 - [作業系統::學習內文交換](https://hackmd.io/Q3upHTdDTzmxn7x968yNeQ)
-- [作業系統::關於任務排程(還沒寫)](#)
-- [作業系統:: Shell(未完成)](https://hackmd.io/VzLjKRymTri-Y6Fih0OZsw)
+- [作業系統::關於任務排程](#)
+- [作業系統:: Shell](https://hackmd.io/VzLjKRymTri-Y6Fih0OZsw)
 - [作業系統::淺談檔案系統](https://hackmd.io/c3tT7MH6RsWbfwpbukYbSw)
 - [作業系統::軟體與硬體的距離](#)
-- [作業系統:: Microkernel(還沒寫)](#)
+- [作業系統:: Microkernel](#)
 
 ### 番外篇::[並行程式設計 (使用 C 語言)](https://hackmd.io/wrLg8NuuQkSl-QjPehUVLA)
 之前修讀學校開的作業系統時，因為作業要求，用了 Node.js 寫一個非常基礎的多執行緒程式，筆者自認為沒有**真正的搞懂**多執行緒。
