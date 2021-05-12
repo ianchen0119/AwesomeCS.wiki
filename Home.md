@@ -83,9 +83,17 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 - [作業系統::軟體與硬體的距離](#)
 - [作業系統:: Microkernel](#)
 
-### 番外篇::[並行程式設計 (使用 C 語言)](https://hackmd.io/wrLg8NuuQkSl-QjPehUVLA)
+### 番外篇::並行程式設計 (使用 C 語言)
 之前修讀學校開的作業系統時，因為作業要求，用了 Node.js 寫一個非常基礎的多執行緒程式，筆者自認為沒有**真正的搞懂**多執行緒。
 剛好藉由這次機會，可以學習多執行緒的同步問題以及使用 POSIX Thread 開發多執行緒程式。
+
+- [PPT in Operating system](https://github.com/ianchen0119/AwesomeCS/wiki/5-1-PPT-in-Operating-system)
+- [POSIX Thread 介紹](https://github.com/ianchen0119/AwesomeCS/wiki/5-2-POSIX-Thread-%E4%BB%8B%E7%B4%B9)
+- [並行程式的潛在問題(一)](https://github.com/ianchen0119/AwesomeCS/wiki/5-3-%E4%B8%A6%E8%A1%8C%E7%A8%8B%E5%BC%8F%E7%9A%84%E6%BD%9B%E5%9C%A8%E5%95%8F%E9%A1%8C(%E4%B8%80))
+- [並行程式的潛在問題(二)](https://github.com/ianchen0119/AwesomeCS/wiki/5-4-%E4%B8%A6%E8%A1%8C%E7%A8%8B%E5%BC%8F%E7%9A%84%E6%BD%9B%E5%9C%A8%E5%95%8F%E9%A1%8C(%E4%BA%8C))
+- [並行程式的潛在問題(三)](https://github.com/ianchen0119/AwesomeCS/wiki/5-5-%E4%B8%A6%E8%A1%8C%E7%A8%8B%E5%BC%8F%E7%9A%84%E6%BD%9B%E5%9C%A8%E5%95%8F%E9%A1%8C(%E4%B8%89))
+- [並行程式的潛在問題(四)](https://github.com/ianchen0119/AwesomeCS/wiki/5-6-%E4%B8%A6%E8%A1%8C%E7%A8%8B%E5%BC%8F%E7%9A%84%E6%BD%9B%E5%9C%A8%E5%95%8F%E9%A1%8C(%E5%9B%9B))
+
 ## 推薦教材 & 好文分享
 
 - [「你所不知道的 C 語言」系列講座](https://hackmd.io/@sysprog/c-programming?type=view)
