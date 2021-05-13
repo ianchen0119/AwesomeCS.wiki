@@ -63,25 +63,25 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 受到微中子的[拯救資工系學生的基本素養](https://ithelp.ithome.com.tw/users/20103745/ironman/3078)影響，我也整理了一些文章來教大家資工人必須要會的基本工具。
 - Linux | Unix 開發環境安裝
 - GNU Debugger
-- [GNU Compiler Collection](https://hackmd.io/YbA4HYeyTHimteewURACEA)
+- [GNU Compiler Collection](https://github.com/ianchen0119/AwesomeCS/wiki/3-3-GNU-Compiler-Collection)
 - Valgrind
-- Git
+- [Git](https://github.com/ianchen0119/AwesomeCS/wiki/3-5-Git)
 - Makefile
-- [Vim](https://hackmd.io/OcqEk8aIQ4GvIACIiOa8nQ)
-- [善用 Linux Programmer's Manual](https://hackmd.io/ghXluyRHQ3SZYmAfPE8STw)
+- [Vim](https://github.com/ianchen0119/AwesomeCS/wiki/3-7-Vim)
+- [善用 Linux Programmer's Manual](https://github.com/ianchen0119/AwesomeCS/wiki/3-8-%E5%96%84%E7%94%A8-Linux-Programmer's-Manual)
 
 ### 學習作業系統，從自幹開始!
 
-- [教練，我想自幹作業系統!](https://hackmd.io/e42VNB4JRXq-F0LjIr17aQ)
-- [UNIX、BSD 與 Linux 的愛恨情仇](https://hackmd.io/M0iCNcNTSJq6XEs9RB-ELA)
-- [作業系統:: Hello, OS!](https://hackmd.io/NMK3d_65ToGW3CJzMk5sww)
-- [作業系統::中斷與異常](https://hackmd.io/aU3Z8Km2RJaeNZpsJKViZQ)
-- [作業系統::學習內文交換](https://hackmd.io/Q3upHTdDTzmxn7x968yNeQ)
-- [作業系統::關於任務排程](#)
-- [作業系統:: Shell](https://hackmd.io/VzLjKRymTri-Y6Fih0OZsw)
-- [作業系統::淺談檔案系統](https://hackmd.io/c3tT7MH6RsWbfwpbukYbSw)
-- [作業系統::軟體與硬體的距離](#)
-- [作業系統:: Microkernel](#)
+- [教練，我想自幹作業系統!](https://github.com/ianchen0119/AwesomeCS/wiki/4-1-%E6%95%99%E7%B7%B4%EF%BC%8C%E6%88%91%E6%83%B3%E8%87%AA%E5%B9%B9%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1!)
+- [UNIX、BSD 與 Linux 的愛恨情仇](https://github.com/ianchen0119/AwesomeCS/wiki/4-2-UNIX%E3%80%81BSD-%E8%88%87-Linux-%E7%9A%84%E6%84%9B%E6%81%A8%E6%83%85%E4%BB%87)
+- [作業系統:: Hello, OS!](https://github.com/ianchen0119/AwesomeCS/wiki/4-3-%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1::-Hello,-OS!)
+- [作業系統::中斷與異常](https://github.com/ianchen0119/AwesomeCS/wiki/4-4-%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1::%E4%B8%AD%E6%96%B7%E8%88%87%E7%95%B0%E5%B8%B8)
+- [作業系統::學習內文交換](https://github.com/ianchen0119/AwesomeCS/wiki/4-5-%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1::%E5%AD%B8%E7%BF%92%E5%85%A7%E6%96%87%E4%BA%A4%E6%8F%9B)
+- [作業系統::關於任務排程](https://github.com/ianchen0119/AwesomeCS/wiki/4-6-%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1::%E9%97%9C%E6%96%BC%E4%BB%BB%E5%8B%99%E6%8E%92%E7%A8%8B)
+- [作業系統:: Shell](https://github.com/ianchen0119/AwesomeCS/wiki/4-7-%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1::-Shell)
+- [作業系統::淺談檔案系統](https://github.com/ianchen0119/AwesomeCS/wiki/4-8-%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1::%E6%B7%BA%E8%AB%87%E6%AA%94%E6%A1%88%E7%B3%BB%E7%B5%B1)
+- [作業系統::軟體與硬體的距離](https://github.com/ianchen0119/AwesomeCS/wiki/4-9-%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1::%E8%BB%9F%E9%AB%94%E8%88%87%E7%A1%AC%E9%AB%94%E7%9A%84%E8%B7%9D%E9%9B%A2)
+- [作業系統:: Microkernel](https://github.com/ianchen0119/AwesomeCS/wiki/4-10-%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1::-Microkernel)
 
 ### 並行程式設計 (使用 C 語言)
 之前修讀學校開的作業系統時，因為作業要求，用了 Node.js 寫一個非常基礎的多執行緒程式，筆者自認為沒有**真正的搞懂**多執行緒。
