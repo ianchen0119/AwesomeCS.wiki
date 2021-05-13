@@ -4,6 +4,8 @@
 > - "global information tracker": you're in a good mood, and it actually works for you. Angels sing, and a light suddenly fills the room.
 > - stupid. contemptible and despicable. simple. Take your pick from the dictionary of slang.
 
+> 關於 Linus 的故事，可以參考他在 Ted 中的演講： [Linus Torvalds: The mind behind Linux | TED Talk](https://www.ted.com/talks/linus_torvalds_the_mind_behind_linux/details?referrer=playlist-open_source_open_world) 。
+
 ## Git 的資料流與儲存層
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Git_operations.svg/600px-Git_operations.svg.png)
@@ -52,9 +54,53 @@
 
 ### 分支的概念
 
+在文章的上半部有提到， master 是 Git 的預設分支名稱，那為什麼 Git 會需要分支呢？
+試想，我們開發了一個部落格系統，但我們希望為他增加文章分類功能，在我們完成新功能並通過測試之前，勢必會提交多個 Commit 。
+在這個情況中，如果我們都只在 master 分支做開發，就會沒辦法區隔目前穩定工作的版本是那一個 commit ，一般來說，我們會針對新功能的開發設立一個新的分支。
+
+![](https://i.imgur.com/XvzHACX.png)
+
+根據上圖，我們可以知道目前 head 與 master 都指向 e137e9b 這一個 commit 。
+接著，筆者在 master 分支提交了一個新的 commit (7036d33):
+
+![](https://i.imgur.com/dvonObn.png)
+
+為了增加部落格的分類功能，需要建立一個 `feat/sort` 分支:
+
+```shell=
+git branch feat/sort
+```
+
+這樣一來，就成功建立新分支啦！
+
+![](https://i.imgur.com/XE6aPKI.png)
+
+建立新分支以後，我們要把 head 指向 feat/sort ，這樣子之後提交的程式碼才會送至 feat/sort 分支：
+
+```shell=
+git checkout feat/sort
+```
+
+![](https://i.imgur.com/8F3dbeW.png)
+> Git 練習場的功能好像不夠完整，當我把分支命名為 feat/sort 時會 head 會無法順利切換，所以我在這邊以 feat-sort 代替 feat/sort。
+
+切換到 feat/sort 分支後，開發團隊用了 2 次 commit 將新功能完成了，這時，我們需要將 head 切換回 master 分支並將 feat/sort 分支合併：
+
+```shell=
+git checkout master
+git merge feat/sort
+```
+
+![](https://i.imgur.com/y2tcKig.png)
+
+
 ### PR 是什麼？能吃嗎？
 
-### 檔案衝突與處理
+Pull request (PR) 是在軟體開發上常見的協作方式，當你在 Github 上看到有趣的專案並想為它增加新功能時，可以使用網站上的 `fork` 按鈕複製一份專案到自己的帳號底下。
+開發完成後，我們可以在自己的 Github 的複製專案中看到 Create a pull request ，設定完成後，如果原作者喜歡你新增的功能他就會將你的分支合併回他的專案中。
+> 更多資訊可以參考 [與其它開發者的互動 - 使用 Pull Request（PR](https://gitbook.tw/chapters/github/pull-request.html)
+
+### 小總結
 
 ### 常見的開發流程
 
