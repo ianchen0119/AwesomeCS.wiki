@@ -98,16 +98,12 @@ git merge feat/sort
 
 Pull request (PR) 是在軟體開發上常見的協作方式，當你在 Github 上看到有趣的專案並想為它增加新功能時，可以使用網站上的 `fork` 按鈕複製一份專案到自己的帳號底下。
 開發完成後，我們可以在自己的 Github 的複製專案中看到 Create a pull request ，設定完成後，如果原作者喜歡你新增的功能他就會將你的分支合併回他的專案中。
-> 更多資訊可以參考 [與其它開發者的互動 - 使用 Pull Request（PR](https://gitbook.tw/chapters/github/pull-request.html)
-
-### 小總結
+> 更多資訊可以參考 [與其它開發者的互動 - 使用 Pull Request ](https://gitbook.tw/chapters/github/pull-request.html) 。
 
 ### 常見的開發流程
 
 - Git flow
 - Github flow
-
-## 命令列好難用怎麼辦？
 
 ## Reference
 - [連猴子都能懂的 Git 入門指南](https://backlog.com/git-tutorial/tw/)
