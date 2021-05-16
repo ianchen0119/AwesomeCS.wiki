@@ -44,7 +44,7 @@ Shell 是一套能夠監聽使用者命令、解析命令再告知作業系統�
 ### file descriptor
 > 請直接參考本系列的檔案系統篇，該文已經探討過什麼是 **File descriptor** 。
 ### pipe
-![pipe](https://lh3.googleusercontent.com/proxy/7c99vzEO-31kFCV25P-J5nAasWD8xgSDJ_Y_07RDcWusFZ_o-EeIhye1S7g7JTojrXekTQ3BU-bXNWrShad1vzoJVj3Yk-4WCh_EISd5ag)
+![](https://i.imgur.com/elYvqJt.png)
 
 pipe 可以讓使用者連結多個命令，參考以下命令：
 ```shell=
