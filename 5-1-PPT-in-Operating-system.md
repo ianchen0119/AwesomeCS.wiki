@@ -86,6 +86,7 @@ int main(void)
 > 答: POSIX Thread 是 User-level 的 Thread 而 get_pid() 可以查詢 Kernel-level 的 Process ID 。
 > 補充 2 :
 > `pthread_self()` 的定義也可以在 Linux Programmer's Manual 中查到:
+> 
 > ![](https://i.imgur.com/2eAGTBt.png)
 
 ### More details...
@@ -94,6 +95,7 @@ int main(void)
 
 - Running State 
     前面已經提到:
+
     ![](https://i.imgur.com/8UADRS4.png)
 - File Descriptors 
     該 Process 使用到的 File 。
@@ -127,8 +129,8 @@ int main(void)
     ```
 - Environment List 
     紀錄環境變數，如下圖:
-    ![](https://i.imgur.com/hR1Nnru.jpg)
 
+    ![](https://i.imgur.com/hR1Nnru.jpg)
 
 ## Thread
 
