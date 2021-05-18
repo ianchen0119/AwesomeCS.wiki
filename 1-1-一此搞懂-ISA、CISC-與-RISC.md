@@ -32,6 +32,8 @@
 ### CISC
 
 - X86
+- PDP-11
+- Motorola 68000
 
 ### RISC
 
@@ -46,10 +48,20 @@ RISC 架構有以下特點:
 - ARM
 - MIPS
 - RISC-V
+  > 基於精簡指令集（RISC）原則的開源指令集架構（ISA），簡易解釋為開源軟體運動相對應的一種「開源硬體」。該專案2010年始於加州大學柏克萊分校，但許多貢獻者是該大學以外的志願者和行業工作者。
+  > 與大多數指令集相比，RISC-V指令集可以自由地用於任何目的，允許任何人設計、製造和銷售RISC-V晶片和軟體而不必支付給任何公司專利費。
+  > -- 維基百科
+
+### 現代處理器趨勢
+
+現今 RISC 與 CISC 不再有顯著的差異， RISC 處理器的硬體設計與指令隨著時間的推演越來越複雜，而 CISC 處理器則是採用微碼來實現複雜指令集。
+基本上，我們可以將使用微碼技術的現代 CISC 處理器的基本單元視為一個 RISC 核心。
 
 ## Reference
 - [維基百科](https://zh.wikipedia.org/wiki/%E5%86%AF%C2%B7%E8%AF%BA%E4%BC%8A%E6%9B%BC%E7%BB%93%E6%9E%84#%E7%90%86%E8%AB%96)
 - [完全看懂 ARM 處理器：RISC 與 CISC 是什麼？歷史、架構一次看透](https://www.techbang.com/posts/10678-fully-understand-arm-processors-cisc-and-risc-are-what-history-structure-a-see-through-the-computer-96-issues-cover-story-the-king)
+- [RISC和CISC的區別](https://www.fwbook.info/a/202102/157496.html)
+- []()
 
 <div align="center">
 <a href="https://github.com/ianchen0119/AwesomeCS/wiki">Prev: Home page<a/>  |  <a href="https://github.com/ianchen0119/AwesomeCS/wiki/1-2-%E6%95%B8%E5%80%BC%E7%B3%BB%E7%B5%B1%E8%88%87%E8%A3%9C%E6%95%B8">Next: 1-2 數值系統與補數<a/>
