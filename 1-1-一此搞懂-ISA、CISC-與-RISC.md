@@ -68,7 +68,6 @@ RISC 架構有以下特點:
 - [維基百科](https://zh.wikipedia.org/wiki/%E5%86%AF%C2%B7%E8%AF%BA%E4%BC%8A%E6%9B%BC%E7%BB%93%E6%9E%84#%E7%90%86%E8%AB%96)
 - [完全看懂 ARM 處理器：RISC 與 CISC 是什麼？歷史、架構一次看透](https://www.techbang.com/posts/10678-fully-understand-arm-processors-cisc-and-risc-are-what-history-structure-a-see-through-the-computer-96-issues-cover-story-the-king)
 - [RISC和CISC的區別](https://www.fwbook.info/a/202102/157496.html)
-- []()
 
 <div align="center">
 <a href="https://github.com/ianchen0119/AwesomeCS/wiki">Prev: Home page<a/>  |  <a href="https://github.com/ianchen0119/AwesomeCS/wiki/1-2-%E6%95%B8%E5%80%BC%E7%B3%BB%E7%B5%B1%E8%88%87%E8%A3%9C%E6%95%B8">Next: 1-2 數值系統與補數<a/>
