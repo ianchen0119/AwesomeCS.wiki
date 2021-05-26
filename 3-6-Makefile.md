@@ -12,7 +12,7 @@ Make 是一套自動化建構軟體，它讀取名為 `Makefile` 的檔案，並
 > 至於 UNIX 的發展史，可以參考章節`4-2`: [UNIX、BSD 與 Linux 的愛恨情仇](https://github.com/ianchen0119/AwesomeCS/wiki/4-2-UNIX%E3%80%81BSD-%E8%88%87-Linux-%E7%9A%84%E6%84%9B%E6%81%A8%E6%83%85%E4%BB%87)取得更進一步的認知。
 
 ### 撰寫 Makefile
-要撰寫基本的 Makefile ，我們需要先認識 `Target` 、 `Dependencies` 與 `Commends` ，讓我們先看看基本的 Makefile 文件:
+要撰寫 Makefile ，我們需要先建立對 `Target` 、 `Dependencies` 與 `Commends` 的認知，讓我們先看看基本的 Makefile 文件:
 ```
 output: main.o
 	gcc -o output main.o
