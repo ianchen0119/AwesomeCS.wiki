@@ -1,1 +1,49 @@
-Reserved
+如果讀者經常泡在 Github 上瀏覽他人的 C 語言專案，應該會常常看到名為 `Makefile` 的文件。
+本章節會介紹其作用並教各位讀者嘗試撰寫自己的 Makefile 文件。
+## Make
+Make 是一套自動化建構軟體，它讀取名為 `Makefile` 的檔案，並根據使用者輸入的命令找到 `target` 後生成命令轉交給 shell 去執行，以生成開發者需要的可執行檔案。
+不只如此， Make 還具有依賴關係的檢查系統，可以幫助開發者高效的進行測試與編譯工作。
+### Make 的歷史
+該軟體最早由貝爾實驗室的 Stuart Feldman 開發，隨後也被各種 UNIX Like 的分支進行無數次的改良 (包含改良演算法與功能擴充)，主要有以下版本:
+- BSD Make
+- GNU Make
+- Microsoft nmake 
+
+> 至於 UNIX 的發展史，可以參考章節`4-2`: [UNIX、BSD 與 Linux 的愛恨情仇](https://github.com/ianchen0119/AwesomeCS/wiki/4-2-UNIX%E3%80%81BSD-%E8%88%87-Linux-%E7%9A%84%E6%84%9B%E6%81%A8%E6%83%85%E4%BB%87)取得更進一步的認知。
+
+### 撰寫 Makefile
+要撰寫基本的 Makefile ，我們需要先認識 `Target` 、 `Dependencies` 與 `Commends` ，讓我們先看看基本的 Makefile 文件:
+```
+output: main.o
+	gcc -o output main.o
+main.o: main.c def.h
+	gcc -c main.c
+```
+在這個 Makefile 中:
+- 有兩個 Target ，分別是 `output` 以及 `main.o` 。
+- 在 Target 的右方，我們可以看到它的依賴，以 `output` 為例: 它的依賴為 `main.o` 。
+假設 `output` 這個 Target 被執行， Make 會去檢查 main.o 是否存在或是否被修改，如果有的話便會先執行 `main.o` target 底下的命令產生 `main.o` ，再執行 `output` 底下的命令產生 `output` 檔案。
+至於要如何執行 Target 呢?我們可以這樣做:
+```
+make output
+```
+或是:
+```
+make
+```
+如果不指定 target 的話， Make 會執行 Makefile 當中的第一個 Target 。
+### 使用巨集
+Make 也提供了巨集功能，可以幫助開發者寫出更精簡的 Makefile 文件。
+以剛剛的 Makefile 為例，我們可以使用巨集對它稍作梳理:
+```
+OBJ = main.c def.h
+output: main.o
+	gcc -o output main.o
+main.o: $(OBJ)
+	gcc -c main.c
+```
+
+### 使用條件式
+
+## Reference
+- [維基百科](https://zh.wikipedia.org/wiki/Make)
