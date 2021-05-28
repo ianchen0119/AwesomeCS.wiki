@@ -97,52 +97,24 @@ main () at main.c:6
 (gdb) p val
 $1 = 42
 ```
+上面的範例告訴我們，當 Process 執行到第六行時收到了訊號 `SIGTRAP` ，接著我們可以使用 `p` 印出變數當前儲存的內容。
 
+### TUI Mode
 
-
-#### Checking memory content
-
-http://www.delorie.com/gnu/docs/gdb/gdb_56.html
-
-For example,
-
-```c
-int main() {
-    char bad_string[3] = {'C', 'a', 't'};
-    printf("%s", bad_string);
-}
-```
-
-```sh
-$ gcc main.c -g -o main && ./main
-$ Cat ZVQ� $
-```
-
-```sh
-(gdb) l
-1	#include <stdio.h>
-2	int main() {
-3	    char bad_string[3] = {'C', 'a', 't'};
-4	    printf("%s", bad_string);
-5	}
-(gdb) b 4
-Breakpoint 1 at 0x100000f57: file main.c, line 4.
-(gdb) r
-[...]
-Breakpoint 1, main () at main.c:4
-4	    printf("%s", bad_string);
-(gdb) x/16xb bad_string
-0x7fff5fbff9cd:	0x63	0x61	0x74	0xe0	0xf9	0xbf	0x5f	0xff
-0x7fff5fbff9d5:	0x7f	0x00	0x00	0xfd	0xb5	0x23	0x89	0xff
-
-(gdb)
-```
-
-Here, by using the `x` command with parameters `16xb`, we can see that starting at memory address `0x7fff5fbff9c` (value of `bad_string`), printf would actually see the following sequence of bytes as a string because we provided a malformed string without a null terminator.
-
-```0x63 0x61 0x74 0xe0 0xf9 0xbf 0x5f 0xff 0x7f 0x00```
-
+如果覺得 GDB 的命列列模式不夠友善，我們也可以使用 GDB 提供的 TUI Mode 。該模式會顯示除錯中的程式碼，並且將當前執行的程式反白:
+![](https://jasonblog.github.io/note/gdb/images/Image%20007.png)
+要使用 TUI Mode ，有幾種方法:
+1. 使用命令:
+  ```shell=
+  gdb -tui
+  ```
+  或是:
+  ```shell=
+  gdbtui
+  ```
+2. 進入 GDB 後使用組合鍵 `ctrl` + `x` + `a` ，如果要退出 TUI Mode 則再次使用組合鍵即可。
 ## Reference
 - [[轉貼]GDB 介紹](https://b8807053.pixnet.net/blog/post/336154079-%5B%E8%BD%89%E8%B2%BC%5Dgdb-%E4%BB%8B%E7%B4%B9)
 - [SystemProgramming](https://github.com/angrave/SystemProgramming)
 - [Debugging Under Unix: gdb Tutorial](http://www.cs.cmu.edu/~gilpin/tutorial/)
+- [GDB 實用教學：自動化你的 debug](https://jasonblog.github.io/note/gdb/gdbshi_yong_jiao_xue_ff1a_zi_dong_hua_ni_de_debug.html)
