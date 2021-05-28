@@ -42,7 +42,29 @@ output: main.o
 main.o: $(OBJ)
 	gcc -c main.c
 ```
+### 條件式
+如果有撰寫 C 程式的經驗，想必都已經熟悉了前置處理器的使用。 Make 讓我們能夠在 Makefile 中使用類似的條件式，以下內容取在 xv6-riscv 的 Makefile:
+```
+ifndef TOOLPREFIX
+TOOLPREFIX := $(shell if riscv64-unknown-elf-objdump -i 2>&1 | grep 'elf64-big' >/dev/null 2>&1; \
+	then echo 'riscv64-unknown-elf-'; \
+	elif riscv64-linux-gnu-objdump -i 2>&1 | grep 'elf64-big' >/dev/null 2>&1; \
+	then echo 'riscv64-linux-gnu-'; \
+	elif riscv64-unknown-linux-gnu-objdump -i 2>&1 | grep 'elf64-big' >/dev/null 2>&1; \
+	then echo 'riscv64-unknown-linux-gnu-'; \
+	else echo "***" 1>&2; \
+	echo "*** Error: Couldn't find a riscv64 version of GCC/binutils." 1>&2; \
+	echo "*** To turn off this error, run 'gmake TOOLPREFIX= ...'." 1>&2; \
+	echo "***" 1>&2; exit 1; fi)
+endif
+```
+包含上面使用的 `ifndef`， Make 還提供了:
+- ifdef
+- ifndef
+- ifeq
+- ifneq
 
+給開發者使用，使用這些條件式都必須在結尾處加上 `endif` 。 
 ### Shell Script
 除了巨集功能，我們還可以將 [Shell script 的條件式](https://wiki.jikexueyuan.com/project/shell-tutorial/shell-if-else-statement.html)整合進 Makefile 中:
 ```
