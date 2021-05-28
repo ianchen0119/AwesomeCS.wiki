@@ -43,7 +43,33 @@ main.o: $(OBJ)
 	gcc -c main.c
 ```
 
-### 使用條件式
-
+### Shell Script
+除了巨集功能，我們還可以將 [Shell script 的條件式](https://wiki.jikexueyuan.com/project/shell-tutorial/shell-if-else-statement.html)整合進 Makefile 中:
+```
+forfun:
+    @if [ "test" = "test" ]; then\
+        echo "Hello world";\
+    fi
+```
+需要注意的有以下幾點:
+1. 在 Shell script 中，使用 if 後需要接上 fi 。
+2. 在上面的範例中， `;` 與 `\` 都是必要的。 
+接著，我們可以嘗試使用這個方法簡化 git 的流程:
+```
+push: 
+    @if [ "x$(MSG)" = 'x' ]; then\
+        echo "Commit message is necessary."; fi
+    @test "x$(MSG)" != 'x'
+    git commit -a -m "$(MSG)"
+    git push origin master
+```
+- `@if` 幫助我們判斷 MSG 是否為空
+- `@test` 如果 MSG 不為空，繼續執行，否則 make 會被暫停。
+改寫腳本後，使用下列命令呼叫 `push` target:
+```shell=
+MSG="init commit" make push
+```
 ## Reference
 - [維基百科](https://zh.wikipedia.org/wiki/Make)
+- [Makefile 語法簡介](https://sites.google.com/site/mymakefile/makefile-yu-fa-jian-jie)
+- [stackoverflow](https://stackoverflow.com/questions/15977796/if-conditions-in-a-makefile-inside-a-target)
