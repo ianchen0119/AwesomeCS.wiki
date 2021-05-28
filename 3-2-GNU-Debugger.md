@@ -103,6 +103,7 @@ $1 = 42
 
 如果覺得 GDB 的命列列模式不夠友善，我們也可以使用 GDB 提供的 TUI Mode 。該模式會顯示除錯中的程式碼，並且將當前執行的程式反白:
 ![](https://jasonblog.github.io/note/gdb/images/Image%20007.png)
+
 要使用 TUI Mode ，有幾種方法:
 1. 使用命令:
   ```shell=
