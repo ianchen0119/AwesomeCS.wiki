@@ -62,7 +62,7 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 ### 必須要會的實用工具
 受到微中子的[拯救資工系學生的基本素養](https://ithelp.ithome.com.tw/users/20103745/ironman/3078)影響，我也整理了一些文章來教大家資工人必須要會的基本工具。
 - Linux | Unix 開發環境安裝
-- GNU Debugger
+- [GNU Debugger](https://github.com/ianchen0119/AwesomeCS/wiki/3-2-GNU-Debugger)
 - [GNU Compiler Collection](https://github.com/ianchen0119/AwesomeCS/wiki/3-3-GNU-Compiler-Collection)
 - Valgrind
 - [Git](https://github.com/ianchen0119/AwesomeCS/wiki/3-5-Git)
