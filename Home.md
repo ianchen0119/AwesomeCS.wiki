@@ -66,7 +66,7 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 - [GNU Compiler Collection](https://github.com/ianchen0119/AwesomeCS/wiki/3-3-GNU-Compiler-Collection)
 - Valgrind
 - [Git](https://github.com/ianchen0119/AwesomeCS/wiki/3-5-Git)
-- Makefile
+- [Makefile](https://github.com/ianchen0119/AwesomeCS/wiki/3-6-Makefile)
 - [Vim](https://github.com/ianchen0119/AwesomeCS/wiki/3-7-Vim)
 - [善用 Linux Programmer's Manual](https://github.com/ianchen0119/AwesomeCS/wiki/3-8-%E5%96%84%E7%94%A8-Linux-Programmer's-Manual)
 
