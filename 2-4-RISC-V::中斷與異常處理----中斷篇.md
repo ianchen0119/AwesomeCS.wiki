@@ -101,6 +101,43 @@ RISC-V 定義了 MIP Register ，可以用來查詢中斷的等待狀態。
 當然，如果真的有中斷嵌套的需求，開發者也可以利用軟體做到:
 - 將 msatus 的 MIE 域設為 1 。
 - 考慮中斷的優先級，將 MIE Register 相對應的域做設定。
+
+## CSR 指令
+RISC-V 定義了一系列的指令讓開發者能夠對 CSR 暫存器進行操作:
+- csrs
+把 CSR 中指定的 bit 設為 1。
+```assembly=
+csrsi mstatus, (1 << 2)
+```
+上面的指令會將 mstatus 從 LSB 數起的第三個位置設成 1 。
+- csrc
+把 CSR 中指定的 bit 設為 0。
+```assembly=
+csrsi mstatus, (1 << 2)
+```
+上面的指令會將 mstatus 從 LSB 數起的第三個位置設成 0 。
+- csrr[c|s]
+將 CSR 的值讀入通用暫存器。
+```assembly=
+csrr to, mscratch
+```
+- csrw
+將通用暫存器的值寫入 CSR 。
+```assembly=
+csrw	mepc, a0
+```
+- csrrw[i]
+將 csr 的值寫入 rd 後，且將 rs1 的值寫入 csr 。
+```assembly=
+csrrw rd, csr, rs1/imm
+```
+換個角度思考:
+```assembly=
+csrrw t6, mscratch, t6
+```
+上面的操作可以讓 t6 與 mscratch 的值互換。
+
+這幾個 CSR 指令需要開發者特別留意，之後在閱讀甚至是撰寫作業系統原始碼時，在處理各類的 Interrupt 都必須使用這些操作。
 ## 總結
 本篇與 [RISC-V::中斷與異常處理 – 異常篇](https://hackmd.io/mlhZ99mPSbO_BctXnAkL6g)完整的介紹了 RISC-V 的中斷與異常處理，考慮到~~筆者的體力~~篇幅問題， PLIC 會用額外一篇文章做介紹。
 ## Reference
@@ -109,3 +146,4 @@ RISC-V 定義了 MIP Register ，可以用來查詢中斷的等待狀態。
  - [RISC-V架構與嵌入式開發快速入門](#)
  - [RISC-V异常与中断机制概述](http://www.sunnychen.top/2019/07/06/RISC-V%E5%BC%82%E5%B8%B8%E4%B8%8E%E4%B8%AD%E6%96%AD%E6%9C%BA%E5%88%B6%E6%A6%82%E8%BF%B0/)
  - [RISC-V Privileged 指令集简介](https://longfangsong.github.io/2020/10/20/RISC-V-Privileged%E6%8C%87%E4%BB%A4%E9%9B%86%E7%AE%80%E4%BB%8B/)
+ - [RISC-V 特权指令集入门](https://juejin.cn/post/6891962672892837901)
