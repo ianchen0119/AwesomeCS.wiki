@@ -3,10 +3,10 @@
 為銜接之後的議題，我們需要先認識處理器的**中斷**功能。
 ## 開始之前
 
-在開始之前，為確保讀者具備先備知識，請先閱讀[RISC-V::中斷與異常處理 – 異常篇](https://hackmd.io/mlhZ99mPSbO_BctXnAkL6g)。
+在開始之前，為確保讀者具備先備知識，請先閱讀[RISC-V::中斷與異常處理 – 異常篇](https://github.com/ianchen0119/AwesomeCS/wiki/2-3-RISC-V::%E4%B8%AD%E6%96%B7%E8%88%87%E7%95%B0%E5%B8%B8%E8%99%95%E7%90%86----%E7%95%B0%E5%B8%B8%E7%AF%87)。
 
 ## CSR 暫存器
-> CSR 暫存器在[RISC-V::中斷與異常處理 – 異常篇](https://hackmd.io/mlhZ99mPSbO_BctXnAkL6g)也有提到，放置在此篇文章僅是方便讀者查閱。
+> CSR 暫存器在[RISC-V::中斷與異常處理 – 異常篇](https://github.com/ianchen0119/AwesomeCS/wiki/2-3-RISC-V::%E4%B8%AD%E6%96%B7%E8%88%87%E7%95%B0%E5%B8%B8%E8%99%95%E7%90%86----%E7%95%B0%E5%B8%B8%E7%AF%87)也有提到，放置在此篇文章僅是方便讀者查閱。
 
  RISC-V 架構定義了許多暫存器，部分暫存器被定義為控制和狀態暫存器，也就是標題所指出的 CSR (Control and status registers) ，它被用於配置或是紀錄處理器的運作狀況。
  筆者先將 RISC-V 架構中 (Machine Mode)與中斷、異常有關的暫存器都列出來，方便待會兒進行解說:
