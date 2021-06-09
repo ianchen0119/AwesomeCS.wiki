@@ -21,15 +21,12 @@ addi rd, rs1, simm12
 >}
 > ```
 
-- SLTI
+- SLTI[U]
 ```assembly=
 slti rd, rs1, simm12
 ```
-常數部分為 sign-extended 12-bit，會將 12-bit做 sign-extension成 32-bit後，再與 rs1暫存器當做 signed number做比較，若 rs暫存器1小於常數，則將數值 1寫入 rd暫存器，反之則寫入數值 0。
+常數部分為 sign-extended 12-bit，運算時會將 12 位元擴展成 32 位元，再與 rs1 暫存器當做 signed number 做比較(如果指令為 `SLTIU` 則視為無號數)，若 rs 暫存器 1 小於常數，則將數值 1 寫入 rd 暫存器，否則為 0 。
 
-SLTIU
-sltiu rd, rs1, simm12
-常數部分為 sign-extended 12-bit，會將 12-bit做 sign-extension成 32-bit後，再與 rs1暫存器當作 unsigned number做比較·若 rs1暫存器小於常數，則將數值 1寫入 rd暫存器，反之則寫入數值 0。
 
 ANDI/ORI/XORI
 andi/ori/xori rd, rs1, simm12
