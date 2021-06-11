@@ -60,7 +60,7 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 - [窺探 ISA 的精妙設計](https://github.com/ianchen0119/AwesomeCS/wiki/2-6-%E7%AA%BA%E6%8E%A2-ISA-%E7%9A%84%E7%B2%BE%E5%A6%99%E8%A8%AD%E8%A8%88)
 
 ### 必須要會的實用工具
-受到微中子的[拯救資工系學生的基本素養](https://ithelp.ithome.com.tw/users/20103745/ironman/3078)影響，我也整理了一些文章來教大家資工人必須要會的基本工具。
+受到微中子的[拯救資工系學生的基本素養](https://ithelp.ithome.com.tw/users/20103745/ironman/3078)影響，我也整理了一些文章來教大家資工人必須要會的基本工具/技巧。
 - Linux | Unix 開發環境安裝
 - [GNU Debugger](https://github.com/ianchen0119/AwesomeCS/wiki/3-2-GNU-Debugger)
 - [GNU Compiler Collection](https://github.com/ianchen0119/AwesomeCS/wiki/3-3-GNU-Compiler-Collection)
@@ -69,6 +69,7 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 - [Makefile](https://github.com/ianchen0119/AwesomeCS/wiki/3-6-Makefile)
 - [Vim](https://github.com/ianchen0119/AwesomeCS/wiki/3-7-Vim)
 - [善用 Linux Programmer's Manual](https://github.com/ianchen0119/AwesomeCS/wiki/3-8-%E5%96%84%E7%94%A8-Linux-Programmer's-Manual)
+- [那些多人混戰的開發經驗談](https://github.com/ianchen0119/AwesomeCS/wiki/3-9-%E9%82%A3%E4%BA%9B%E5%A4%9A%E4%BA%BA%E6%B7%B7%E6%88%B0%E7%9A%84%E9%96%8B%E7%99%BC%E7%B6%93%E9%A9%97%E8%AB%87)
 
 ### 學習作業系統，從自幹開始!
 
