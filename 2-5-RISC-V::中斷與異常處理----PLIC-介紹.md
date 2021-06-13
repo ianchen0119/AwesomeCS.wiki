@@ -1,4 +1,3 @@
-## 進入正題
 ### PIC
 PIC (Programmable Interrupt Controller) 是一個特殊用途的電路，可以幫助處理器處理不同來源的(同時)發生的中斷請求。它有助於確定 IRQ 的優先級，讓 CPU 執行切換到最合適的中斷處理程序。
 ### Interrupt
@@ -72,3 +71,4 @@ static const MemMapEntry virt_memmap[] = {
 
 ## Reference
 - [Step by step, learn to develop an operating system on RISC-V](https://github.com/plctlab/riscv-operating-system-mooc)
+- [Qemu](https://github.com/qemu/qemu)
