@@ -294,4 +294,5 @@ bool z = (A & ~S) | (B & S);
 
 ## 延伸閱讀
 
-如果對於 CMOS 數位邏輯有興趣，可以看看[中興物理的應用電子學講義](http://ezphysics.nchu.edu.tw/prophys/electron/lecturenote/8_4.pdf)。
+1. 如果對於 CMOS 數位邏輯有興趣，可以看看[中興物理的應用電子學講義](http://ezphysics.nchu.edu.tw/prophys/electron/lecturenote/8_4.pdf)。
+2. [更多 Bitwise 的應用](https://blog.kuoe0.tw/posts/2012/01/26/bitwise-operation-utlization/)
