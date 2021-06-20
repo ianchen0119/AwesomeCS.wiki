@@ -68,7 +68,121 @@ static const MemMapEntry virt_memmap[] = {
 ```
 0xc000000 (PLIC_BASE) + offset = Mapped Address of register
 ```
+## 讓 mini-riscv-os 支援外部中斷
 
+首先，看到 `plic_init()` ，該檔案定義在 `plic.c`:
+```c=
+void plic_init()
+{
+  int hart = r_tp();
+  // QEMU Virt machine support 7 priority (1 - 7),
+  // The "0" is reserved, and the lowest priority is "1".
+  *(uint32_t *)PLIC_PRIORITY(UART0_IRQ) = 1;
+
+  /* Enable UART0 */
+  *(uint32_t *)PLIC_MENABLE(hart) = (1 << UART0_IRQ);
+
+  /* Set priority threshold for UART0. */
+
+  *(uint32_t *)PLIC_MTHRESHOLD(hart) = 0;
+
+  /* enable machine-mode external interrupts. */
+  w_mie(r_mie() | MIE_MEIE);
+
+  // enable machine-mode interrupts.
+  w_mstatus(r_mstatus() | MSTATUS_MIE);
+}
+```
+看到上面的範例， `plic_init()` 主要做了這些初始化動作:
+- 設定 UART_IRQ 的優先權
+因為 PLIC 可以管理多個外部中斷源，我們必須為不同的中斷源設定優先順序，當這些中斷源衝突時， PLIC 才會知道要先處理哪個 IRQ 。
+- 針對 hart0 開啟 UART 中斷
+- 設定 threshold 
+小於或是等於這個閥值的 IRQ 會被 PLIC 無視，如果我們將範例改成:
+```c=
+*(uint32_t *)PLIC_MTHRESHOLD(hart) = 10;
+```
+這樣系統就不會處理 UART 的 IRQ 了。
+- 開啟外部中斷與 Machine mode 下的全局中斷
+需要注意的是，本專案原先是在 `trap_init()` 開啟 Machine mode 下的全局中斷，在這次的修改後，我們改讓 `plic_init()` 負責。
+
+> 除了 PLIC 需要做初始化以外，還有 UART 需要做初始化設定，像是設定 **baud rate** 等動作， `uart_init()` 定義在 `lib.c` 中，有興趣的讀者可以自行查閱。
+
+### 修改 Trap Handler
+```
+                         +----------------+
+                         | soft_handler() |
+                 +-------+----------------+
+                 |
++----------------+-------+-----------------+
+| trap_handler() |       | timer_handler() |
++----------------+       +-----------------+
+                 |
+                 +-------+-----------------+
+                         | exter_handler() |
+                         +-----------------+
+```
+先前 `trap_handler()` 只有支援時間中斷的處理，這次我們則是要讓它支援外部中斷的處理:
+```c=
+/* In trap.c */
+void external_handler()
+{
+  int irq = plic_claim();
+  if (irq == UART0_IRQ)
+  {
+    lib_isr();
+  }
+  else if (irq)
+  {
+    lib_printf("unexpected interrupt irq = %d\n", irq);
+  }
+
+  if (irq)
+  {
+    plic_complete(irq);
+  }
+}
+```
+因為本次的目標是讓作業系統能夠處理 UART IRQ ，所以透過上面的程式碼不難發現我們只對 UART 做處理:
+```c=
+/* In lib.c */
+void lib_isr(void)
+{
+    for (;;)
+    {
+        int c = lib_getc();
+        if (c == -1)
+        {
+            break;
+        }
+        else
+        {
+            lib_putc((char)c);
+            lib_putc('\n');
+        }
+    }
+}
+```
+`lib_isr()` 的原理也相當簡單，只是重複的偵測 UART 的 RHR 暫存器有沒有收到新的資料，如果沒有 (c == -1) 則跳出迴圈。
+> 與 UART 有關的暫存器都定義在 `riscv.h` 之中，這次為了支援 `lib_getc()` 添加了一些暫存器位址，大致內容如下:
+> ```c=
+> #define UART 0x10000000L
+> #define UART_THR (volatile uint8_t *)(UART + 0x00) // THR:transmitter holding register
+> #define UART_RHR (volatile uint8_t *)(UART + 0x00) // RHR:Receive holding register
+> #define UART_DLL (volatile uint8_t *)(UART + 0x00) // LSB of Divisor Latch (write mode)
+> #define UART_DLM (volatile uint8_t *)(UART + 0x01) // MSB of Divisor Latch (write mode)
+> #define UART_IER (volatile uint8_t *)(UART + 0x01) // Interrupt Enable Register
+> #define UART_LCR (volatile uint8_t *)(UART + 0x03) // Line Control Register
+> #define UART_LSR (volatile uint8_t *)(UART + 0x05) // LSR:line status register
+> #define UART_LSR_EMPTY_MASK 0x40                   // LSR Bit 6: Transmitter empty; both the THR and LSR are empty 
+> ```
+
+本次提交的修改內容大致如上，其中還有一些實作細節沒有特別提出，建議有興趣的讀者可以直接 Trace 原始碼，相信會更有收穫。
+有了這些基礎，之後可以添加像是:
+- virtio driver & file system
+- system call
+- mini shell
+等功能，讓 `mini-riscv-os` 更具規模。
 ## Reference
 - [Step by step, learn to develop an operating system on RISC-V](https://github.com/plctlab/riscv-operating-system-mooc)
 - [Qemu](https://github.com/qemu/qemu)
