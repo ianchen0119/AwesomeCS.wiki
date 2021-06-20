@@ -104,6 +104,8 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 - [SystemProgramming Wiki](https://github.com/angrave/SystemProgramming)
 - [nctuos](https://grasslab.github.io/osdi/en/labs/lab7.html)
 - [我應該怎麼快速掌握 C 語言專案架構](https://hackmd.io/@chenishi/HJlN9J5iQ?type=view)
+- [xv6: a simple, Unix-like teaching operating system](https://pdos.csail.mit.edu/6.828/2019/xv6/book-riscv-rev0.pdf)
+- [The Adventures of OS: Making a RISC-V Operating System using Rust](https://osblog.stephenmarz.com/index.html)
 
 ## 關於我
 - [AwesomeCS](https://www.facebook.com/AwesomeCS-100681602024246/) 站長
