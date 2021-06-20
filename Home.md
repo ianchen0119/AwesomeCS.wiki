@@ -71,7 +71,7 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 - [那些多人混戰的開發經驗談](https://github.com/ianchen0119/AwesomeCS/wiki/3-5-%E9%82%A3%E4%BA%9B%E5%A4%9A%E4%BA%BA%E6%B7%B7%E6%88%B0%E7%9A%84%E9%96%8B%E7%99%BC%E7%B6%93%E9%A9%97%E8%AB%87)
 
 ### 學習作業系統，從自幹開始!
-
+以自幹作業系統為目標，學習作業系統的導論並閱讀作業系統的專案原始碼理解實作原理。
 - [教練，我想自幹作業系統!](https://github.com/ianchen0119/AwesomeCS/wiki/4-1-%E6%95%99%E7%B7%B4%EF%BC%8C%E6%88%91%E6%83%B3%E8%87%AA%E5%B9%B9%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1!)
 - [UNIX、BSD 與 Linux 的愛恨情仇](https://github.com/ianchen0119/AwesomeCS/wiki/4-2-UNIX%E3%80%81BSD-%E8%88%87-Linux-%E7%9A%84%E6%84%9B%E6%81%A8%E6%83%85%E4%BB%87)
 - [作業系統:: Hello, OS!](https://github.com/ianchen0119/AwesomeCS/wiki/4-3-%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1::-Hello,-OS!)
