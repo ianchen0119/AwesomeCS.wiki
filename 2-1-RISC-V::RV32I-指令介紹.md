@@ -97,11 +97,11 @@ NOP 指令即為不改變任何暫存器狀態，除了 pc以外。NOP 指令會
 ## 無條件跳躍 (Unconditional Jumps)
 - JAL (jump and link)
 jal rd, simm21
-常數部分為 sign-extended 21-bit，要注意的是此常數必須為 2的倍數，即最低位元為 0，因為此道指令編碼的常數位元數只有 20位元，所以只會將 signed 21-bit的最高 20位元放入指令編碼中，跳躍範圍為 -+1MiB，同時也會將下一道指令的位址 pc+4寫入 rd暫存器中，在標準的 calling convention中，rd暫存器會使用 x1。如果只是單純的 jump，並非是呼叫函示需要儲存其返回位址 pc+4，可用 jal x0, simm21 取代。
+常數部分為 21 位元的有號數(此常數必須為 2 的倍數，代表 LSB 必為 0 )，因為此道指令編碼的常數位元數只有 20位元，所以只會將 simm21 的最高 20 位元放入指令編碼中，跳躍範圍為 -+1MiB ，同時也會將下一道指令的位址 pc+4 寫入 rd 暫存器中，在標準的 calling convention 中，rd 暫存器會使用 x1 。如果只是單純的 jump，並非是呼叫函示需要儲存其返回位址 pc+4，可用 jal x0, simm21 取代。
 
 - JALR (jump and link register)
 jalr rd, rs1, simm12
-常數部分為 sign-extended 12-bit，跳躍的位址為 rs暫存器加上 sign-extended 12-bit，並把下一道指令的位址 pc+4寫入 rd暫存器中。
+跳躍的位址為 rs暫存器加上 simm12 ，並把下一道指令的位址 pc+4 寫入 rd 暫存器中。
 
 ## 條件跳躍 (Conditional Branches)
 - BEQ/BNE/BLT/BLTU/BGE/BGEU
@@ -119,28 +119,30 @@ lw/lh/lhu/lb/lbu rd, rs1, simm12
 sw/sh/sb rs2, rs1, simm12
 常數部分為 sign-extended 12-bit，儲存位址則為 rs1暫存器加上 sign-extended 12-bit，SW為將 rs2暫存器完整 32-bit資料寫入記憶體，SH為將 rs2暫存器最低 16-bit資料寫入記憶體，SB為將 rs2暫存器最低 8-bit資料寫入記憶體。
 
-Memory model
-定義了一組 FENCE指令，用來做不同 thread之間，記憶體的同步。
+## Memory model
+定義了一組 FENCE 指令，達到多個 thread 間的記憶體同步。
 
-控制與狀態暫存器指令 (Control and Status Register Instructions)
-CSR Instructions
-CSRRW/CSRRS/CSRRC/CSRRWI/CSRRSI/CSRRCI
+## 控制與狀態暫存器指令 (Control and Status Register Instructions)
+- CSR Instructions
+```
+CSRRW / CSRRS / CSRRC / CSRRWI / CSRRSI / CSRRCI
+```
 定義了一組 CSR指令，可用來讀取寫入 CSR。
-Timers and Counters
-RDCYCLE[H]
-rdcycle用來讀取最低 31-bit cycle CSR，rdcycleh用來讀取最高 31-bit cycle數。
+## Timers and Counters
+- RDCYCLE[H]
+rdcycle 用來讀取最低 31-bit cycle CSR ， rdcycleh 用來讀取最高 31-bit cycle 數。
 
 RDTIME[H]
-用來讀取 time CSR。
+用來讀取 time CSR 。
 
-RDINSTRET
-用來讀取 instret CSR。
+- RDINSTRET
+用來讀取 instret CSR 。
 
-Environment Call and Breakpoints
-ECALL
+## Environment Call and Breakpoints
+- ECALL
 使用來呼叫 system call。
 
-EBREAK
+- EBREAK
 Debugger 用來切換進 Debugging 環境。
 
 ## Reference
