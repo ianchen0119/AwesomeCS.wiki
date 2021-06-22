@@ -6,10 +6,13 @@ RV32I 為 32-bit 基本整數指令集，有 32 個 32-bit 暫存器(x0-x31)，�
 - R-Type
 此類型的指令會有 3 個暫存器作為 Input ，分別是: rd, rs1, rs2 。
 - S-Type
-包ㄏㄢ
+包含存取記憶體的指令。
 - SB-Type
+分支指令 (條件跳轉)。
 - U-Type
+將立即數放到高位，這些指令被設計來實現完整的 32 bits 運算。
 - UJ-Type
+跳轉指令。
 ## Integer Register-Immediate Instructions
 
 這種類型的指令代表暫存器與常數之間的運算:
@@ -144,3 +147,4 @@ Debugger 用來切換進 Debugging 環境。
 - [Jim's Dev Blog](https://tclin914.github.io/16df19b4/)
 - [The RISC-V Instruction Set Manual](https://riscv.org/specifications/)
 - [第十一日：RISC-V 指令集架構介紹](https://ithelp.ithome.com.tw/articles/10194637)
+- [UC Berkeley - CS61C](https://inst.eecs.berkeley.edu/~cs61c/resources/su18_lec/Lecture7.pdf)
