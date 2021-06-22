@@ -40,7 +40,9 @@ addi rd, rs1, simm12
 slti rd, rs1, simm12
 ```
 常數部分為 sign-extended 12-bit，運算時會將 12 位元擴展成 32 位元，再與 rs1 暫存器當做 signed number 做比較(如果指令為 `SLTIU` 則視為無號數)，若 rs 暫存器 1 小於常數，則將數值 1 寫入 rd 暫存器，否則為 0 。
-> 本篇文章的 simm12 皆代表 simm12 ，在下方指令就不再特別說明。
+> **補充**
+> 本篇文章的 simm[number] 代表有號的 number 個位元，若是 uimm[number] 則代表無號的 number 個位元。
+> 若出現在下方指令，就不再特別說明。
 
 - ANDI/ORI/XORI
 ```assembly=
