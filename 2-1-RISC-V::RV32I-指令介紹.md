@@ -1,6 +1,17 @@
 RV32I 為 32-bit 基本整數指令集，有 32 個 32-bit 暫存器(x0-x31)，共有 47 道指令，以下介紹各個指令的用途與格式。
-
+為了方便， RISC-V 將一個 WORD 的大小設成 4 Bytes (32 bits) ，同時， RISC-V 的指令長度也是 32 bits ，這些空間會被分割成好幾個 **fields** ，不同類型的指令都會有不同的分配方式。
+此外， RISC-V 還將指令分成六大類:
+- I-Type
+包含了暫存器與立即數的運算。
+- R-Type
+此類型的指令會有 3 個暫存器作為 Input ，分別是: rd, rs1, rs2 。
+- S-Type
+包ㄏㄢ
+- SB-Type
+- U-Type
+- UJ-Type
 ## Integer Register-Immediate Instructions
+
 這種類型的指令代表暫存器與常數之間的運算:
 ```
 | 31                20 | 19   15 | 14      12 | 11  07 | 06      00 |
