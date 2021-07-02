@@ -26,6 +26,18 @@ Microkernel 必定是多執行緒的，觀測其歷史可以得知 Microkernel �
 ## 其他補充
 ### POSIX API
 
+作業系統核心的種類如此繁多，為了統一大部分接口的規範，IEEE 定義了一系列 API 互相關聯的標準的總稱，也就是我們會在 OS 恐龍本上看到的 POSIX API (其正式名稱為 IEEE Std 1003 )，而國際標準名稱又稱為 ISO/IEC 9945 ，當前的 POSIX 主要分為四個部分:
+1. Base Definitions
+2. System Interfaces
+3. Shell and Utilities
+4. Rationale
+POSIX 這個名稱是由理察·斯托曼應 IEEE 所要求而提議的一個簡稱， POSIX 是 Portable Operating System Interface 的縮寫， POSIX 中的 **X** 代表 Unix API 的傳承。
+
+- Linux kernel 逐一實現了 POSIX 標準，但並沒有參加正式的 POSIX 認證。
+
+- Microsoft 的 Windows NT 聲稱部分其實現了 POSIX 標準。
+
+
 ### 作業系統只有一個核心嗎?
 以 AOSP 為例，我們都知道 Android 作業系統使用了 Linux kernel 做為作業系統的核心，有趣的是，可不只有一個作業核心運作在 Android 的底層:
 
