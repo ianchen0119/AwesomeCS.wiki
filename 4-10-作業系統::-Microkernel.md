@@ -31,6 +31,7 @@ Microkernel 必定是多執行緒的，觀測其歷史可以得知 Microkernel �
 2. System Interfaces
 3. Shell and Utilities
 4. Rationale
+
 POSIX 這個名稱是由理察·斯托曼應 IEEE 所要求而提議的一個簡稱， POSIX 是 Portable Operating System Interface 的縮寫， POSIX 中的 **X** 代表 Unix API 的傳承。
 
 - Linux kernel 逐一實現了 POSIX 標準，但並沒有參加正式的 POSIX 認證。
