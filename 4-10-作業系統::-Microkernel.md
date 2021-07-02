@@ -46,3 +46,4 @@ Microkernel 必定是多執行緒的，觀測其歷史可以得知 Microkernel �
 - [COMP9242 Advanced OS](https://www.cs.hs-rm.de/~kaiser/1717_aos/09-ukinternals.pdf)
 - [淺談 Microkernel 設計和真實世界中的應用](https://hackmd.io/@sysprog/microkernel-design)
 - [Android Open Source Project](https://source.android.com/security/trusty)
+- [AIdrifter CS 浮生筆錄](https://github.com/AIdrifter/AIdrifterLifeNote)
