@@ -1,3 +1,25 @@
+## Memory Leak
+考慮以下程式碼:
+```c=
+ #include <stdlib.h>
+
+  void foo()
+  {
+     int* x = malloc(sizeof(int));
+     // operations...
+  }
+
+  int main(void)
+  {
+     foo();
+     for(;;){
+     // ...
+     }
+     return 0;
+  }
+```
+我們在 `foo()` 中呼叫了 Memory allocator ，這會在執行時分配動態記憶體空間供程式使用。以上面的範例來看，我們在使用後並沒有呼叫 `free(x)` 釋放已分配的記憶體，導致當 `foo()` 執行完成並跳回 main() 後，我們就遺失了指向這塊記憶體的指標 `x` ，造成記憶體洩漏的情況發生。
+## 使用 Valgrind 檢測 Memory Leak
 Valgrind is a suite of tools designed to provide debugging and profiling tools to make your programs more correct and detect some runtime issues. The most used of these tools is Memcheck, which can detect many memory-related errors that are common in C and C++ programs and that can lead to crashes and unpredictable behaviour (for example, unfreed memory buffers).
 
 To run Valgrind on your program: 
