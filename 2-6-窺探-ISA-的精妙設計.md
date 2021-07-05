@@ -49,16 +49,16 @@ RISC-V 採用了 immediate 的方式，直接存取立即數。
     .align 2
     .globl main
 main:
-    addi sp,sp,-16
-    sw   ra,12(sp)
-    lui  a0,%hi(string1)
-    addi a0,a0,%lo(string1)
-    lui  a0,%hi(string2)
-    addi a0,a0,%lo(string2)
+    addi sp, sp, -16
+    sw   ra, 12(sp)
+    lui  a0, %hi(string1)
+    addi a0, a0, %lo(string1)
+    lui  a0, %hi(string2)
+    addi a0, a0, %lo(string2)
     call printf
-    lw   ra,12(sp)
-    addi sp,sp,16
-    li   a0,0
+    lw   ra, 12(sp)
+    addi sp, sp, 16
+    li   a0, 0
     ret
     .secton rodata
     .balign 4
