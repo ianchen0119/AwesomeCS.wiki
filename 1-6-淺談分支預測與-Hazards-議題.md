@@ -3,6 +3,7 @@
 ## Hazards
 
 - Structural Hazards
+
     在同一個 Clock Cycle 中，若 Pipeline 有兩個以上的指令需要使用同一個資源，便會產生 Structural Hazards 的問題。如此一來，後面的指令便會需要延後放入流水線，造成處理器無法在理想狀況下運行(一個 Cycle 處理一條指令)。
     > 該情況又稱為流水線泡沫化。
 
@@ -55,6 +56,7 @@
     在搭配 Forwarding 的前提下，我們就可以避免泡沫化的問題發生，加速程式碼的運作。
 
 - Control Harards
+
     Control hazards 發生在處理器被要求作條件分支時，做條件分支分析需等到條件需求被運算出來，才知道要執行的下一條指令位置，而在 pipeline 的處理過程中可以先利用 Branch prediction 猜測下一條指令。如果判斷錯誤會造成的暫存器資料改變，需要還原回來以及對 pipeline 做清空的操作，十分浪費效能。
 
 ## Branch prediction 
