@@ -129,6 +129,11 @@ stacks:
     .skip STACK_SIZE * 4            # allocate space for the harts stacks
 
 ```
+工作原理大致如下:
+1. 首先，讀取當前的硬體執行緒的序號
+2. 對這個序號做位移，當作 Stack 的容量
+3. 因為 mini-riscv-os 只支援單個硬體直行緒，所以我們要確保只有 hart 0 會進到我們的主程式 `os_main()`
+4. `j  os_main` 這條指令會讓處理器跳到 C 檔案中定義的 `os_main()` ，此時，作業系統就順利完成載入的工作了!
 
 ## Reference
 
