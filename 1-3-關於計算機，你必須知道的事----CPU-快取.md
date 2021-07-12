@@ -47,7 +47,21 @@ cache_set = ["cache_line", "cache_line", "cache_line"]
 ```
 cache = ["cache_set", "cache_set", "cache_set"]
 ```
-## 如何從 Cache 找出資料
+## Cache 的存取
 
-[Cache的基本原理](https://zhuanlan.zhihu.com/p/102293437)
-[NCTU OCW](https://ocw.nctu.edu.tw/course_detail-v.php?bgid=9&gid=0&nid=274&v5=AOR0P9AjkfA)
+### Direct Mapped Cache
+
+![](https://slidetodoc.com/presentation_image/305d71240482fec36405fd9fd7769371/image-12.jpg)
+> 圖片取自該[連結](https://slidetodoc.com/memory-systems-chapter-12-memory-hierarchy-cache-memory/)。
+
+### Fully Associative
+
+### N-way Set Associative Cache
+
+
+## Reference
+- [Cache的基本原理](https://zhuanlan.zhihu.com/p/102293437)
+
+- [NCTU OCW](https://ocw.nctu.edu.tw/course_detail-v.php?bgid=9&gid=0&nid=274&v5=AOR0P9AjkfA)
+
+- [現代處理器設計: Cache 原理和實際影響](https://hackmd.io/@sysprog/HkW3Dr1Rb?type=view)
