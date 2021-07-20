@@ -82,6 +82,7 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 - [作業系統::淺談檔案系統](https://github.com/ianchen0119/AwesomeCS/wiki/4-8-%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1::%E6%B7%BA%E8%AB%87%E6%AA%94%E6%A1%88%E7%B3%BB%E7%B5%B1)
 - [作業系統::軟體與硬體的距離](https://github.com/ianchen0119/AwesomeCS/wiki/4-9-%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1::%E8%BB%9F%E9%AB%94%E8%88%87%E7%A1%AC%E9%AB%94%E7%9A%84%E8%B7%9D%E9%9B%A2)
 - [作業系統:: Microkernel](https://github.com/ianchen0119/AwesomeCS/wiki/4-10-%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1::-Microkernel)
+- [作業系統::淺談特權模式與模式切換](https://github.com/ianchen0119/AwesomeCS/wiki/4-11-%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1::%E6%B7%BA%E8%AB%87%E7%89%B9%E6%AC%8A%E6%A8%A1%E5%BC%8F%E8%88%87%E6%A8%A1%E5%BC%8F%E5%88%87%E6%8F%9B)
 
 ### 並行程式設計 (使用 C 語言)
 之前修讀學校開的作業系統時，因為作業要求，用了 Node.js 寫一個非常基礎的多執行緒程式，筆者自認為沒有**真正的搞懂**多執行緒。
