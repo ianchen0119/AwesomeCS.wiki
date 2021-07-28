@@ -139,7 +139,7 @@ csrrw t6, mscratch, t6
 
 這幾個 CSR 指令需要開發者特別留意，之後在閱讀甚至是撰寫作業系統原始碼時，在處理各類的 Interrupt 都必須使用這些操作。
 ## 總結
-本篇與 [RISC-V::中斷與異常處理 – 異常篇](https://hackmd.io/mlhZ99mPSbO_BctXnAkL6g)完整的介紹了 RISC-V 的中斷與異常處理，考慮到~~筆者的體力~~篇幅問題， PLIC 會用額外一篇文章做介紹。
+本篇與 [RISC-V::中斷與異常處理 – 異常篇](https://github.com/ianchen0119/AwesomeCS/wiki/2-3-RISC-V::%E4%B8%AD%E6%96%B7%E8%88%87%E7%95%B0%E5%B8%B8%E8%99%95%E7%90%86----%E7%95%B0%E5%B8%B8%E7%AF%87)完整的介紹了 RISC-V 的中斷與異常處理，考慮到~~筆者的體力~~篇幅問題， PLIC 會用額外一篇文章做介紹。
 ## Reference
  - [rCore-Tutorial V3 Document](https://rcore-os.github.io/rCore-Tutorial-deploy/)
  - [迈克老狼2012](https://www.cnblogs.com/mikewolf2002/p/11314583.html)
