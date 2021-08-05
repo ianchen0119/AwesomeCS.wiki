@@ -115,6 +115,63 @@ $1 = 42
   gdbtui
   ```
 2. 進入 GDB 後使用組合鍵 `ctrl` + `x` + `a` ，如果要退出 TUI Mode 則再次使用組合鍵即可。
+
+## 在嵌入式系統開發中使用 GDB
+
+因為在修改 Timer_handler 時出現了一些異常，所以筆者嘗試為 mini-riscv-os 新增 debug 腳本，效果如下:
+
+```sh
+make debug
+riscv64-unknown-elf-gcc -nostdlib -fno-builtin -mcmodel=medany -march=rv32ima -mabi=ilp32 -g -Wall -T os.ld -o os.elf start.s sys.s lib.c timer.c task.c os.c user.c trap.c lock.c
+Press Ctrl-C and then input 'quit' to exit GDB and QEMU
+-------------------------------------------------------
+Reading symbols from os.elf...
+Breakpoint 1 at 0x80000000: file start.s, line 7.
+0x00001000 in ?? ()
+=> 0x00001000:  97 02 00 00     auipc   t0,0x0
+
+Thread 1 hit Breakpoint 1, _start () at start.s:7
+7           csrr t0, mhartid                # read current hart id
+=> 0x80000000 <_start+0>:       f3 22 40 f1     csrr    t0,mhartid
+(gdb)
+```
+
+### 修改 Makefile 與添加 gdbinit
+
+因為 [mini-riscv-os](https://github.com/cccriscv/mini-riscv-os/tree/master/06-Spinlock) 使用了 Make 建構工具，為了保持一致性，我們需要在 Makefile 動一點手腳。
+至於 gdbinit 則是設定 gdb 的一些參數，內容如下:
+```
+set disassemble-next-line on
+b _start
+target remote : 1234
+c
+```
+接著，在 Makefile 加入以下內容:
+```
+.PHONY : debug
+debug: all
+	@echo "Press Ctrl-C and then input 'quit' to exit GDB and QEMU"
+	@echo "-------------------------------------------------------"
+	@${QEMU} ${QFLAGS} -kernel os.elf -s -S &
+	@${GDB} os.elf -q -x ./gdbinit
+```
+
+這樣一來，就能夠在開發作業系統時使用 GDB 進行除錯了!
+
+### 設置中斷點
+
+You can set the breakpoint in any c file:
+
+```sh
+(gdb) b trap.c:27
+Breakpoint 2 at 0x80008f78: file trap.c, line 27.
+(gdb)
+```
+
+As the example above, when the process running on `trap.c`, line 27 (Timer Interrupt).
+The process will be suspended automatically until you press the key `c` (continue) or `s` (step).
+
+
 ## Reference
 - [[轉貼]GDB 介紹](https://b8807053.pixnet.net/blog/post/336154079-%5B%E8%BD%89%E8%B2%BC%5Dgdb-%E4%BB%8B%E7%B4%B9)
 - [SystemProgramming](https://github.com/angrave/SystemProgramming)
