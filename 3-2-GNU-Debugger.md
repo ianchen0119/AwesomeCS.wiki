@@ -160,7 +160,7 @@ debug: all
 
 ### 設置中斷點
 
-You can set the breakpoint in any c file:
+實際上，我們可以將中斷點設置在指定檔案的指定行數上:
 
 ```sh
 (gdb) b trap.c:27
@@ -168,8 +168,8 @@ Breakpoint 2 at 0x80008f78: file trap.c, line 27.
 (gdb)
 ```
 
-As the example above, when the process running on `trap.c`, line 27 (Timer Interrupt).
-The process will be suspended automatically until you press the key `c` (continue) or `s` (step).
+根據上面的範例，當虛擬機執行到 `trap.c` 的第 27 行時，整個工作都會被暫停下來直到我們按下 `c` (continue) 或是 `s` (step)。
+這麼做可以讓作業系統每一次發生中斷時都暫停執行，這時就可以利用 gdb 檢查 stack, 特定變數或是暫存器的狀態是否符合我們的預期。
 
 
 ## Reference
