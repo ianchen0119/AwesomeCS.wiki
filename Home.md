@@ -107,6 +107,7 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 - [我應該怎麼快速掌握 C 語言專案架構](https://hackmd.io/@chenishi/HJlN9J5iQ?type=view)
 - [xv6: a simple, Unix-like teaching operating system](https://pdos.csail.mit.edu/6.828/2019/xv6/book-riscv-rev0.pdf)
 - [The Adventures of OS: Making a RISC-V Operating System using Rust](https://osblog.stephenmarz.com/index.html)
+- [中文電子書 -- 從 RISC-V 處理器到 UNIX 作業系統](https://github.com/riscv2os/riscv2os)
 
 ## 關於我
 - [AwesomeCS](https://www.facebook.com/AwesomeCS-100681602024246/) 站長
@@ -114,6 +115,6 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 - COSCUP 2021 IT Team lead
 - SITCON 講者
 - 熱愛計算機科學，略懂網頁全端開發、網頁安全、區塊鏈，目前嘗試將觸角延伸到系統程式上，希望在進入職場前具備垂直整合的能力。
-- 因為興趣接觸全端開發以及系統程式，卻準備做 5G 研究的北七。
+- 因為興趣接觸全端開發以及系統程式，卻準備做 5G 研究的碩 0 生。
 
 文章相關問題或勘誤歡迎留言或是發信到我的信箱: `ychen.desl@gmail.com` 。
