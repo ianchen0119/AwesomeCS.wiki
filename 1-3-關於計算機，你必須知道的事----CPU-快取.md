@@ -22,21 +22,23 @@ CPU 的快取被設計來解決記憶體存取過慢的問題。
 
 > 以目前主流市場來看，記憶體為 GB 級，硬碟為 GB/TB 級。
 
-回到開頭， CPU 中的 Register 數量不多且容量更小，只能供 CPU 做運算，無法再提供其他用途使用(儲存更多記憶體位址或是重要資料)。
-若沒有快取的設計， CPU 就需要反覆的讀取記憶體 (RAM)以取得需要的資料。
+回到開頭，CPU 中的 Register 數量不多且容量更小，只能供 CPU 做運算，無法再提供其他用途使用(儲存更多記憶體位址或是重要資料)。
+若沒有快取的設計，CPU 就需要反覆的讀取記憶體 (RAM)以取得需要的資料。
 
 ![prefetch](https://zipcpu.com/img/zipcpu.png)
 
 > 上圖為處理器流水線的設計，方便下文解說。
 > 至於 CPU pipeline 我會額外用一篇文章詳細介紹。
 
-有了 Cache ， CPU 就可以在指令執行之前進行 data prefetch ，將需要用到的資料事先取出來。不過，也因為 Cache 的成本關係，我們無法將所有資料都保存到 Cache 上。因此，下面也會提到 **Cache 如何選擇要存放的資料**。
+有了 Cache，CPU 就可以在指令執行之前進行 data prefetch，將需要用到的資料事先取出來。不過，也因為 Cache 的成本關係，我們無法將所有資料都保存到 Cache 上。因此，下面也會提到 **Cache 如何選擇要存放的資料**。
 
 ## Cache 組成
 
 - cache line
+
 cache line 是 cache 的最小單位。
 - cache set
+
 cache set 則是 cache line 的集合，用程式來表示的話就像是這樣:
 
 ```
@@ -76,28 +78,34 @@ Fully Associative 雖然可以避免掉同學之間不斷換掉彼此的情況�
 Cache miss 有三種情況:
 
 - Compulsory misses
-又稱為 cold start misses，第一次存取未曾在 cache 內的 block 而發生的 cache miss ，這種 miss 是不可避免的。
+
+又稱為 cold start misses，第一次存取未曾在 cache 內的 block 而發生的 cache miss，這種 miss 是不可避免的。
 - Capacity misses
-因為在程式執行期間， cache 無法包含所有需要的 block 而產生的 cache miss。發生在一個 block 被取代後，稍後卻又需要用到。
+
+因為在程式執行期間，cache 無法包含所有需要的 block 而產生的 cache miss。發生在一個 block 被取代後，稍後卻又需要用到。
 - Conflict misses
-發生在 set-associative 或 direct-mapped caches ，當多個 blocks 競爭相同的 set ，也稱作 collision misses。
+
+發生在 set-associative 或 direct-mapped caches，當多個 blocks 競爭相同的 set，也稱作 collision misses。
 
 ### Cache 的替換策略
 當 conflict misses 發生，有三種方法替換方法
 
 - FIFO (first in first out, 先進先出)
+
 將集合中最早進入的區塊加以取代，實作上非常容易，不過也容易將重要資料替換掉。
 
 - random (隨機選取)
+
 挑選集合中隨機一個區塊替換掉。
 
 - LRU (least recently used, 最近罕用)
+
 取代掉最不常用的資料，這種替換策略在實作上會比 FIFO 要來的複雜，但可以避免頻繁使用的資料被換掉。
 
 ### Cache 機制的其他應用場景
 
 除了 CPU 中使用了 Cache，我們更可以在現今大大小小的資訊設備或是應用上看到 Cache 的影子，以作業系統的檔案系統為例:
-我們都知道磁碟的速度是非常慢的，如果所有資料都是等系統要用時才去磁碟上讀取，整個作業系統的 IO 延遲會非常高。為了解決這個問題，作業系統端會在檔案系統中實作一層 Buffer cache ，將一些資料存放在 RAM 當中，至於替換機制就可以採納 LRU 策略，讓作業系統可以隨時取得常用的資源。
+我們都知道磁碟的速度是非常慢的，如果所有資料都是等系統要用時才去磁碟上讀取，整個作業系統的 IO 延遲會非常高。為了解決這個問題，作業系統端會在檔案系統中實作一層 Buffer cache，將一些資料存放在 RAM 當中，至於替換機制就可以採納 LRU 策略，讓作業系統可以隨時取得常用的資源。
 
 ## Cache 這麼方便，有沒有缺點?
 
