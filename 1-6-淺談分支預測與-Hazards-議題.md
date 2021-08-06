@@ -17,7 +17,7 @@
 
     ![Forwarding](https://image.slidesharecdn.com/pipelinehazards-171211084007/95/pipeline-hazards-in-computer-architecture-ppt-35-638.jpg?cb=1512981707)
     
-其主要概念是: 不等到第一個指令將結果寫回，直接在第一個指令完成 Execution 時將結果傳送給第二個指令的 Execution Input 。
+    其主要概念是: 不等到第一個指令將結果寫回，直接在第一個指令完成 Execution 時將結果傳送給第二個指令的 Execution Input 。
     > 圖片取自 [slideshare](https://www.slideshare.net/maliyogesh79/pipeline-hazards-in-computer-architecture-ppt) 。
     
     Fowarding 確實能夠解決上述的 Case ，不過仍然會遇到流水線泡沫化的情況產生，像是:
