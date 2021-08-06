@@ -14,8 +14,10 @@
     > 細節可以參考 [NCTU OCW](https://ocw.nctu.edu.tw/course_detail-v.php?bgid=9&gid=0&nid=274&v5=IcyoIv1CGRw) 的 9:10 處。
     
     若不希望兩個指令中間有太多的閒置週期，可以利用 Forwarding 的技術解決，請見下圖。
+
     ![Forwarding](https://image.slidesharecdn.com/pipelinehazards-171211084007/95/pipeline-hazards-in-computer-architecture-ppt-35-638.jpg?cb=1512981707)
-    其主要概念是: 不等到第一個指令將結果寫回，直接在第一個指令完成 Execution 時將結果傳送給第二個指令的 Execution Input 。
+    
+其主要概念是: 不等到第一個指令將結果寫回，直接在第一個指令完成 Execution 時將結果傳送給第二個指令的 Execution Input 。
     > 圖片取自 [slideshare](https://www.slideshare.net/maliyogesh79/pipeline-hazards-in-computer-architecture-ppt) 。
     
     Fowarding 確實能夠解決上述的 Case ，不過仍然會遇到流水線泡沫化的情況產生，像是:
@@ -55,7 +57,7 @@
 
     在搭配 Forwarding 的前提下，我們就可以避免泡沫化的問題發生，加速程式碼的運作。
 
-- Control Harards
+- Control Hazards
 
     Control hazards 發生在處理器被要求作條件分支時，做條件分支分析需等到條件需求被運算出來，才知道要執行的下一條指令位置，而在 pipeline 的處理過程中可以先利用 Branch prediction 猜測下一條指令。如果判斷錯誤會造成的暫存器資料改變，需要還原回來以及對 pipeline 做清空的操作，十分浪費效能。
 
