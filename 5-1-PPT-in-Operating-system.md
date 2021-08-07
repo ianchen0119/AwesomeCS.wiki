@@ -24,7 +24,7 @@ Program 在 Operating System 這門學科中並沒有太多的介紹，讀者可
 
 下圖反映了當作業系統運行時， RAM 是如何被分配的:
 
-![Memory Layout](https://i.imgur.com/zmSRdt4.jpg)
+![Memory Layout](https://i.imgur.com/uorBPcd.png)
 
 - Stack
     存放函數的參數、區域變數等。
