@@ -2,10 +2,10 @@ Welcome to AwesomeCS wiki page, this wiki is established by Ian Chen, cause Ian 
 
 ![](https://i.imgur.com/4z8l73k.png)
 
-> 此 Wiki 尚在構建中，構建進度可以參考 [AwesomeCS/issues/1](https://github.com/ianchen0119/AwesomeCS/issues/1) 。
+> 此 Wiki 尚在構建中，構建進度可以參考 [AwesomeCS/issues/1](https://github.com/ianchen0119/AwesomeCS/issues/1)。
 
 ## 緣起
-在 2020 年底，隨著推甄告一段落，閒來無事的我看到了一個有趣的東西:由金門大學資工系陳鍾誠教授開源的作業系統專案: [mini risc-v os](https://github.com/cccriscv/mini-riscv-os/blob/master/01-HelloOs/Makefile) 以及麻省理工學院開發的 xv6 os 。
+在 2020 年底，隨著推甄告一段落，閒來無事的我看到了一個有趣的東西:由金門大學資工系陳鍾誠教授開源的作業系統專案: [mini risc-v os](https://github.com/cccriscv/mini-riscv-os/blob/master/01-HelloOs/Makefile) 以及麻省理工學院開發的 xv6 os。
 在嘗試閱讀專案原始碼時，我發現自己對計算機科學領域的認知與 C 語言程式能力都有嚴重的不足。
 Jserv 也曾說過本科生的定義:
 > 本科生必須有實力足夠的，否則本科生與非本科生無異。
@@ -50,8 +50,8 @@ Jserv 也曾說過本科生的定義:
 - [彙編器與連結器(上)](https://github.com/ianchen0119/AwesomeCS/wiki/1-8-%E5%BD%99%E7%B7%A8%E5%99%A8%E8%88%87%E9%80%A3%E7%B5%90%E5%99%A8(%E4%B8%8A))
 - [彙編器與連結器(下)](https://github.com/ianchen0119/AwesomeCS/wiki/1-9-%E5%BD%99%E7%B7%A8%E5%99%A8%E8%88%87%E9%80%A3%E7%B5%90%E5%99%A8(%E4%B8%8B))
 
-### ISA 是什麼?能吃嗎?
-RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度，相比 ARM 以及 MIPS ，是更容易學習的 ISA ，本系列文將利用 RISC-V 讓讀者對計算機組織有更**深入**的暸解。
+### ISA 是什麼? 能吃嗎?
+RISC-V 是由 MIT 發展的 ISA，其官方規格書僅有 200 多頁的長度，相比 ARM 以及 MIPS，是更容易學習的 ISA，本系列文將利用 RISC-V 讓讀者對計算機組織有更**深入**的暸解。
 - [RISC-V::RV32I 指令介紹](https://github.com/ianchen0119/AwesomeCS/wiki/2-1-RISC-V::RV32I-%E6%8C%87%E4%BB%A4%E4%BB%8B%E7%B4%B9)
 - [RISC-V::關於基本暫存器](https://github.com/ianchen0119/AwesomeCS/wiki/2-2-RISC-V::%E9%97%9C%E6%96%BC%E5%9F%BA%E6%9C%AC%E6%9A%AB%E5%AD%98%E5%99%A8)
 - [RISC-V::中斷與異常處理 -- 異常篇](https://github.com/ianchen0119/AwesomeCS/wiki/2-3-RISC-V::%E4%B8%AD%E6%96%B7%E8%88%87%E7%95%B0%E5%B8%B8%E8%99%95%E7%90%86----%E7%95%B0%E5%B8%B8%E7%AF%87)
@@ -117,4 +117,5 @@ RISC-V 是由 MIT 發展的 ISA ，其官方規格書僅有 200 多頁的長度�
 - 熱愛計算機科學，略懂網頁全端開發、網頁安全、區塊鏈，目前嘗試將觸角延伸到系統程式上，希望在進入職場前具備垂直整合的能力。
 - 因為興趣接觸全端開發以及系統程式，卻準備做 5G 研究的碩 0 生。
 
-文章相關問題或勘誤歡迎留言或是發信到我的信箱: `ychen.desl@gmail.com` 。
+文章相關問題或勘誤歡迎留言或是發信到我的信箱: `ychen.desl@gmail.com` 
+。
