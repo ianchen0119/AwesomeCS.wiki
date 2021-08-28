@@ -182,7 +182,7 @@ call plug#end()
 
 筆者在這邊分享自己的設定檔:
 ```
-" 顯示行數$
+  " 顯示行數$
   set number$
   " 設定縮排$
   set tabstop=4$
