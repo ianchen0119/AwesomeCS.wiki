@@ -181,6 +181,23 @@ call plug#end()
 ## 其他設定檔 (.vimrc)
 
 筆者在這邊分享自己的設定檔:
-![](https://i.imgur.com/xEAVzTy.png)
+```
+" 顯示行數$
+  set number$
+  " 設定縮排$
+  set tabstop=4$
+  set shiftwidth=4$
+  set softtabstop=4$
+  " 顯示$$
+  set list$
+  " 保留命令行$
+  set laststatus=2$
+  " Vim-plug 插件$
+  call plug#begin('~/.vim/plugged')$
+  Plug 'connorholyday/vim-snazzy'$
+  call plug#end()$
+  " 客製化主題$
+  colorscheme snazzy$
+```
 
 更多設定可以參考該[連結](https://blog.csdn.net/Liukairui/article/details/107392243)。
