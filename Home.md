@@ -51,7 +51,7 @@ Jserv 也曾說過本科生的定義:
 - [彙編器與連結器(下)](https://github.com/ianchen0119/AwesomeCS/wiki/1-9-%E5%BD%99%E7%B7%A8%E5%99%A8%E8%88%87%E9%80%A3%E7%B5%90%E5%99%A8(%E4%B8%8B))
 
 ### ISA 是什麼? 能吃嗎?
-RISC-V 是由 MIT 發展的 ISA，其官方規格書僅有 200 多頁的長度，相比 ARM 以及 MIPS，是更容易學習的 ISA，本系列文將利用 RISC-V 讓讀者對計算機組織有更**深入**的暸解。
+RISC-V 是由 UC Berkeley 發展的 ISA，其官方規格書僅有 200 多頁的長度，相比 ARM 以及 MIPS，是更容易學習的 ISA，本系列文將利用 RISC-V 讓讀者對計算機組織有更**深入**的暸解。
 - [RISC-V::RV32I 指令介紹](https://github.com/ianchen0119/AwesomeCS/wiki/2-1-RISC-V::RV32I-%E6%8C%87%E4%BB%A4%E4%BB%8B%E7%B4%B9)
 - [RISC-V::關於基本暫存器](https://github.com/ianchen0119/AwesomeCS/wiki/2-2-RISC-V::%E9%97%9C%E6%96%BC%E5%9F%BA%E6%9C%AC%E6%9A%AB%E5%AD%98%E5%99%A8)
 - [RISC-V::中斷與異常處理 -- 異常篇](https://github.com/ianchen0119/AwesomeCS/wiki/2-3-RISC-V::%E4%B8%AD%E6%96%B7%E8%88%87%E7%95%B0%E5%B8%B8%E8%99%95%E7%90%86----%E7%95%B0%E5%B8%B8%E7%AF%87)
