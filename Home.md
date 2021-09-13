@@ -113,11 +113,11 @@ RISC-V 是由 UC Berkeley 發展的 ISA，其官方規格書僅有 200 多頁的
 
 ## 關於我
 - [AwesomeCS](https://www.facebook.com/AwesomeCS-100681602024246/) 站長
+- Google DSC Lead @NCTU 2021
 - Deno.tw 版主
 - COSCUP 2021 IT Team lead
-- SITCON 講者
+- SITCON/COSCUP/六角學院 講者
 - 熱愛計算機科學，略懂網頁全端開發、網頁安全、區塊鏈，目前嘗試將觸角延伸到系統程式上，希望在進入職場前具備垂直整合的能力。
-- 因為興趣接觸全端開發以及系統程式，卻準備做 5G 研究的碩 0 生。
+- 因為興趣接觸全端開發以及系統程式，卻準備做 5G 研究的碩一新生。
 
-文章相關問題或勘誤歡迎留言或是發信到我的信箱: `ychen.desl@gmail.com` 
-。
+文章相關問題或勘誤歡迎留言或是發信到我的信箱: `ychen.desl@gmail.com`。
