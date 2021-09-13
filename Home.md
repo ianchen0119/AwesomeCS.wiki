@@ -40,7 +40,7 @@ Jserv 也曾說過本科生的定義:
 
 ### 知己知彼百戰百勝
 學習 System programming 以及 Operation system 之前，我們需要對計算機有更進一步的認知:
-- [一此搞懂 ISA、CISC 與 RISC](https://github.com/ianchen0119/AwesomeCS/wiki/1-1-%E4%B8%80%E6%AD%A4%E6%90%9E%E6%87%82-ISA%E3%80%81CISC-%E8%88%87-RISC)
+- [一次搞懂 ISA、CISC 與 RISC](https://github.com/ianchen0119/AwesomeCS/wiki/1-1-%E4%B8%80%E6%AC%A1%E6%90%9E%E6%87%82-ISA%E3%80%81CISC-%E8%88%87-RISC)
 - [數值系統與補數](https://github.com/ianchen0119/AwesomeCS/wiki/1-2-%E6%95%B8%E5%80%BC%E7%B3%BB%E7%B5%B1%E8%88%87%E8%A3%9C%E6%95%B8)
 - [關於計算機，你必須知道的事 -- CPU 快取](https://github.com/ianchen0119/AwesomeCS/wiki/1-3-%E9%97%9C%E6%96%BC%E8%A8%88%E7%AE%97%E6%A9%9F%EF%BC%8C%E4%BD%A0%E5%BF%85%E9%A0%88%E7%9F%A5%E9%81%93%E7%9A%84%E4%BA%8B----CPU-%E5%BF%AB%E5%8F%96)
 - [透過數位邏輯電路學習 Bitwise 操作](https://github.com/ianchen0119/AwesomeCS/wiki/1-4-%E9%80%8F%E9%81%8E%E6%95%B8%E4%BD%8D%E9%82%8F%E8%BC%AF%E9%9B%BB%E8%B7%AF%E5%AD%B8%E7%BF%92-Bitwise-%E6%93%8D%E4%BD%9C)
