@@ -8,7 +8,7 @@ Welcome to AwesomeCS wiki page, this wiki is established by Ian Chen, cause Ian 
 在 2020 年底，隨著推甄告一段落，閒來無事的我看到了一個有趣的東西:由金門大學資工系陳鍾誠教授開源的作業系統專案: [mini risc-v os](https://github.com/cccriscv/mini-riscv-os/blob/master/01-HelloOs/Makefile) 以及麻省理工學院開發的 xv6 os。
 在嘗試閱讀專案原始碼時，我發現自己對計算機科學領域的認知與 C 語言程式能力都有嚴重的不足。
 Jserv 也曾說過本科生的定義:
-> 本科生必須有實力足夠的，否則本科生與非本科生無異。
+> 不要強調自己「非本科」，在這個世紀只要沒強度都是非本科。
 
 我想，這世界上最可怕的事情莫過於**知道自己的不足卻坐以待斃**。
 就算自己在大學時並不是正資工系也不能作為逃避的藉口，因此我買了幾本書並參考大量文獻，在空閒時研讀、整理成筆記，實踐 [Teach Yourself Computer Science](https://teachyourselfcs.com/) 的精神。
@@ -110,6 +110,16 @@ RISC-V 是由 UC Berkeley 發展的 ISA，其官方規格書僅有 200 多頁的
 - [xv6: a simple, Unix-like teaching operating system](https://pdos.csail.mit.edu/6.828/2019/xv6/book-riscv-rev0.pdf)
 - [The Adventures of OS: Making a RISC-V Operating System using Rust](https://osblog.stephenmarz.com/index.html)
 - [中文電子書 -- 從 RISC-V 處理器到 UNIX 作業系統](https://github.com/riscv2os/riscv2os)
+
+## 特別感謝
+- 陳鍾誠教授
+感謝陳鍾誠教授願意在平常抽空與我分享作業系統相關的專案，提供了我許多有用的建議。
+- Jserv
+感謝 Jserv 抽出時間閱讀小弟的拙作，並針對一些專業術語的翻譯提出建議 `<(_ _)>`
+- ei498
+感謝這位不具名網友協助勘誤內文提出的錯誤論述。
+- 耕銘
+感謝央大電神在我最初開始編寫文章時就提醒我修正文章中的錯誤內容。
 
 ## 關於我
 - [AwesomeCS](https://www.facebook.com/AwesomeCS-100681602024246/) 站長
