@@ -2,24 +2,7 @@
 
 下方列表列舉了 RISC-V 處理器中的常見的暫存器:
 
-| Register | ABI Name | Description | Preserved across call? |
-| -------- | -------- | -------- |-------- |
-| x0     | zero | Hard-wired zero | - |
-| x1 | ra | Return Address | No |
-| x2 | sp | Stack pointer | Yes |
-| x3 | gp | Global pointer | - |
-| x4 | tp | Thread pointer | - |
-| x5 | t0 | Temporary/alternate link register | No     |
-| x6-7 | t1-t2 | Temporaries | No |
-| x8 | s0/fp | Saved register/frame pointer | Yes     |
-| x9 | s1 | Saved register | Yes |
-| x10-11 | a0-1 | Function arguments/return values | No     |
-| x12-17 | a2-7 | Function arguments | No |
-| x18-27 | s2-11 | Saved registers | Yes |
-| x28-31 | t3-6 | Temporaries | No |
-
-> 如果 `Preserved across call` 為 yes ，代表該暫存器的內容值在函式被呼叫前後應該保持一致。
-> 反之 (`Preserved across call` 為 no)，則代表該暫存器在呼叫函式之前需先將其內容值存放至 stack 中，因為呼叫函式所返回的值會被存放到該暫存器中。
+![](https://camo.githubusercontent.com/783a702635967dc0e54c4e20be1a910548a64c222c75096b0fcef75d0f35da33/68747470733a2f2f692e696d6775722e636f6d2f66436551386e412e706e67)
 
 針對上圖，筆者針對一些可能會有疑問的點進行補充:
 
