@@ -48,7 +48,7 @@ Jserv 也曾說過本科生的定義:
 - [淺談分支預測與 Hazards 議題](https://github.com/ianchen0119/AwesomeCS/wiki/1-6-%E6%B7%BA%E8%AB%87%E5%88%86%E6%94%AF%E9%A0%90%E6%B8%AC%E8%88%87-Hazards-%E8%AD%B0%E9%A1%8C)
 - [IEEE-754 與浮點數運算](https://github.com/ianchen0119/AwesomeCS/wiki/1-7-IEEE-754-%E8%88%87%E6%B5%AE%E9%BB%9E%E6%95%B8%E9%81%8B%E7%AE%97)
 - [組譯器與連結器 (上)](https://github.com/ianchen0119/AwesomeCS/wiki/1-8-%E7%B5%84%E8%AD%AF%E5%99%A8%E8%88%87%E9%80%A3%E7%B5%90%E5%99%A8(%E4%B8%8A))
-- [組譯器與連結器 (下)](https://github.com/ianchen0119/AwesomeCS/wiki/1-8-%E7%B5%84%E8%AD%AF%E5%99%A8%E8%88%87%E9%80%A3%E7%B5%90%E5%99%A8(%E4%B8%8B))
+- [組譯器與連結器 (下)](https://github.com/ianchen0119/AwesomeCS/wiki/1-9-%E7%B5%84%E8%AD%AF%E5%99%A8%E8%88%87%E9%80%A3%E7%B5%90%E5%99%A8-(%E4%B8%8B))
 
 ### ISA 是什麼? 能吃嗎?
 RISC-V 是由 UC Berkeley 發展的 ISA，其官方規格書僅有 200 多頁的長度，相比 ARM 以及 MIPS，是更容易學習的 ISA，本系列文將利用 RISC-V 讓讀者對計算機組織有更**深入**的暸解。
