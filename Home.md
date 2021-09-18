@@ -47,7 +47,7 @@ Jserv 也曾說過本科生的定義:
 - [透過 RISC-V 模擬器搞懂指令管線化](https://github.com/ianchen0119/AwesomeCS/wiki/1-5-%E9%80%8F%E9%81%8E-RISC-V-%E6%A8%A1%E6%93%AC%E5%99%A8%E6%90%9E%E6%87%82%E6%8C%87%E4%BB%A4%E7%AE%A1%E7%B7%9A%E5%8C%96)
 - [淺談分支預測與 Hazards 議題](https://github.com/ianchen0119/AwesomeCS/wiki/1-6-%E6%B7%BA%E8%AB%87%E5%88%86%E6%94%AF%E9%A0%90%E6%B8%AC%E8%88%87-Hazards-%E8%AD%B0%E9%A1%8C)
 - [IEEE-754 與浮點數運算](https://github.com/ianchen0119/AwesomeCS/wiki/1-7-IEEE-754-%E8%88%87%E6%B5%AE%E9%BB%9E%E6%95%B8%E9%81%8B%E7%AE%97)
-- [組譯器與連結器 (上)](https://github.com/ianchen0119/AwesomeCS/wiki/1-8-%E7%B5%84%E8%AD%AF%E5%99%A8%E8%88%87%E9%80%A3%E7%B5%90%E5%99%A8(%E4%B8%8A))
+- [組譯器與連結器 (上)](https://github.com/ianchen0119/AwesomeCS/wiki/1-8-%E7%B5%84%E8%AD%AF%E5%99%A8%E8%88%87%E9%80%A3%E7%B5%90%E5%99%A8-(%E4%B8%8A))
 - [組譯器與連結器 (下)](https://github.com/ianchen0119/AwesomeCS/wiki/1-9-%E7%B5%84%E8%AD%AF%E5%99%A8%E8%88%87%E9%80%A3%E7%B5%90%E5%99%A8-(%E4%B8%8B))
 
 ### ISA 是什麼? 能吃嗎?
