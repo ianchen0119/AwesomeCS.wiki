@@ -77,7 +77,7 @@ RISC-V 是由 UC Berkeley 發展的 ISA，其官方規格書僅有 200 多頁的
 - [Hello, OS!](https://github.com/ianchen0119/AwesomeCS/wiki/Hello,-OS!)
 - [動態記憶體分配](https://github.com/ianchen0119/AwesomeCS/wiki/%E5%8B%95%E6%85%8B%E8%A8%98%E6%86%B6%E9%AB%94%E5%88%86%E9%85%8D)
 - [中斷與異常](https://github.com/ianchen0119/AwesomeCS/wiki/%E4%B8%AD%E6%96%B7%E8%88%87%E7%95%B0%E5%B8%B8)
-- [學習內文交換](https://github.com/ianchen0119/AwesomeCS/wiki/%E5%AD%B8%E7%BF%92%E5%85%A7%E6%96%87%E4%BA%A4%E6%8F%9B)
+- [學習上下文交換](https://github.com/ianchen0119/AwesomeCS/wiki/%E5%AD%B8%E7%BF%92%E5%85%A7%E6%96%87%E4%BA%A4%E6%8F%9B)
 - [關於任務排程](https://github.com/ianchen0119/AwesomeCS/wiki/%E9%97%9C%E6%96%BC%E4%BB%BB%E5%8B%99%E6%8E%92%E7%A8%8B)
 - [淺談檔案系統](https://github.com/ianchen0119/AwesomeCS/wiki/%E6%B7%BA%E8%AB%87%E6%AA%94%E6%A1%88%E7%B3%BB%E7%B5%B1)
 - [軟體與硬體的距離](https://github.com/ianchen0119/AwesomeCS/wiki/%E8%BB%9F%E9%AB%94%E8%88%87%E7%A1%AC%E9%AB%94%E7%9A%84%E8%B7%9D%E9%9B%A2)
