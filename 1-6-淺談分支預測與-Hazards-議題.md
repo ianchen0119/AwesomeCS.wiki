@@ -1,4 +1,4 @@
-本篇章介紹處理器中常見的冒險問題 (Hazards) 以及針對各種 Case 所設立的解決機制。
+本篇章介紹經常發生在 Pinpline 上的潛在傷害 (Hazards) 以及針對各種 Case 所設立的解決機制。
 
 ## Hazards
 
