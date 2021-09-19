@@ -19,7 +19,7 @@ RV32I 是 32-bit 的基本整數指令集，該指令集會使用到 32 個暫�
 
 為了方便， RISC-V 將一個 WORD 的大小設成 4 Bytes (32 bits) ，同時， RISC-V 的指令長度也是 32 bits，這些空間會被分割成好幾個 **fields**，不同類型的指令都會有不同的分配方式。
 
-### Integer Register-Immediate Instructions
+### I-Format
 
 這種類型的指令代表暫存器與常數之間的運算:
 ```
@@ -65,6 +65,17 @@ slli/srli/srai rd, rs1, uimm5
   - SRLI 為邏輯右移
   - SRAI 為算數右移
 
+#### LW/LH/LHU/LB/LBU
+```assembly=
+lw/lh/lhu/lb/lbu rd, rs1, simm12
+```
+將 rs1 暫存器的內容加上 simm12 視為地址，並將該地址存放的值放到 rd 中。
+- LW 為載入 32 bits (WORD) 資料寫入 rd 中。
+- LH/LHU 為載入 16 bits (Half of WORD) 資料分別做有號與無號擴展成 32 bits 後寫入 rd 中。
+- LB/LBU 為載入 8 bits (BYTE) 資料分別做有號與無號擴展成 32 bits 後寫入 rd 中。
+
+### U-Format
+包含 upper immediates 的指令
 #### LUI (Load upper immediate)
 ```assembly=
 lui rd, uimm20
@@ -77,7 +88,7 @@ auipc rd, uimm20
 ```
 unsigned 20-bit放到最高 20位元，剩餘 12位元補0，將此數值與 pc相加寫入 rd暫存器。
 
-### 整數暫存器與暫存器指令 (Integer Register-Register Insructions)
+### R-Format
 指令為暫存器與暫存器之間的運算
 
 #### ADD/SUB
@@ -108,10 +119,8 @@ sll/srl/sra rd, rs1,, rs2
 NOP 指令即為不改變任何暫存器狀態，除了 pc 以外。
 NOP 指令會被編碼成 `addi x0, x0, 0` 替代。
 
-### 控制轉移指令 (Control Transfer Instructions)
-分別有兩種控制轉移指令，無條件跳躍(Unconditional jumps)與條件分支(Conditional branches)
-
-### 無條件跳躍 (Unconditional Jumps)
+### UJ-Format
+UJ-Format 包含了無條件跳躍 (Unconditional Jumps) 類型的指令。
 #### JAL (jump and link)
 ```assembly=
 jal rd, simm21
@@ -124,7 +133,8 @@ jalr rd, rs1, simm12
 ```
 跳躍的位址為 rs暫存器加上 simm12 ，並把下一道指令的位址 pc+4 寫入 rd 暫存器中。
 
-### 條件跳躍 (Conditional Branches)
+### SB-Format
+SB-Format 包含了條件跳躍 (Conditional Branches) 類型的指令。
 #### BEQ/BNE/BLT/BLTU/BGE/BGEU
 ```assembly=
 beq/bne/blt/bltu/bge/bgeu rs1, rs2, simm13
@@ -134,17 +144,9 @@ beq/bne/blt/bltu/bge/bgeu rs1, rs2, simm13
 - BLT/BLTU 將 rs1與 rs2 分別做有號/無號的小於比較，若成立則跳躍。
 - BGE/BGEU 將 rs1 與 rs2 分別做有號/無號的大於等於比較，若成立則跳躍，跳躍的位址則為 pc 加上 simm13 。
 
-### 載入與儲存指令 (Load and Store Instructions)
-RV32I 必須使用載入與儲存指令去存取記憶體，前面的運算指令只能夠對暫存器做操作。
+### S-Format
 
-#### LW/LH/LHU/LB/LBU
-```assembly=
-lw/lh/lhu/lb/lbu rd, rs1, simm12
-```
-將 rs1 暫存器的內容加上 simm12 視為地址，並將該地址存放的值放到 rd 中。
-- LW 為載入 32 bits (WORD) 資料寫入 rd 中。
-- LH/LHU 為載入 16 bits (Half of WORD) 資料分別做有號與無號擴展成 32 bits 後寫入 rd 中。
-- LB/LBU 為載入 8 bits (BYTE) 資料分別做有號與無號擴展成 32 bits 後寫入 rd 中。
+將內容存放到記憶體中的指令。
 
 #### SW/SH/SB
 ```assembly=
@@ -179,6 +181,7 @@ rdcycle 用來讀取最低 31-bit cycle CSR ， rdcycleh 用來讀取最高 31-b
 
 ### Environment Call and Breakpoints
 #### ECALL
+> 屬於 I-Type。
 
 使用來呼叫 system call。
 
