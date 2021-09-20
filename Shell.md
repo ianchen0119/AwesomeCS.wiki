@@ -1,7 +1,8 @@
-如果你是資訊人，不要說你沒有用過 Shell。
-![](https://i.imgur.com/T1jhPL9.png)
+**本文目標**
+- 學習 Shell 的基本操作
+- Shell 的執行流程
+- Shell 的實作
 
-既然~~愛過~~用過 Shell，為何不嘗試深入的理解他呢？本文會先從 shell 的基本概念談到基本操作，最後在透過查看開源專案原始碼學習 shell 的設計原理。
 ## 進入正題
 
 ![](https://i.imgur.com/Da31cUs.png)
