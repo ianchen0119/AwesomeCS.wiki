@@ -206,18 +206,15 @@ ps -A
             break;
         if (!is_special(*c)) {
             /* Copy word of regular chars into previous u */
-            /* 在此提交你的程式碼 */
             length = 0;
             while(!is_special(*c)){
                 length++;
                 c--;
             }
             u--;
-            *u = malloc(sizeof(char)*length+1);
             c++;
             strncpy(*u, c, length);
             u[length] = '\0';
-            /* 目前補到這 */
         }
         if (is_redir(*c)) { /* If < or > */
             if (*c == '<')
@@ -257,8 +254,6 @@ ps -A
         strncpy(*u, c, length);
         u[length] = '\0';
     ```
-    不過，筆者提交的程式碼其實犯了很嚴重的錯誤，因為 `v` array 在一開始就已經被分配空間了 (allocated in Stack)，我在這邊又用了 `malloc()` 重新分配空間 (佔用到 Heap )，不只如此還呼叫了一次 `strncpy()` 做了無意義的浪費，最簡單的做法就是直接把字元指過去即可。
-    > 正確答案可以參考 [sysprog21](https://github.com/sysprog21/concurrent-programs/blob/master/picosh/picosh.c)。
     - 處理 pipe 與執行
     剩下的部分就是做 pipe 以及 redir 的後續處理，最後在使用 `execvp` 執行我們一開始輸入的 command:
     ```c=
