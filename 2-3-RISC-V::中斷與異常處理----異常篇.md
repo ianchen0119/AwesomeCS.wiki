@@ -10,9 +10,9 @@
      - mtvec
      當進入異常時， PC (Program counter) 會進入 mtvec 所指向的地址並繼續運行。
      - mcause
-     紀載異常的原因
+     紀載異常的原因。
      - mtval
-     紀載異常訊息
+     紀載異常訊息。
      - mepc
      進入異常前 PC 所指向的地址。若異常處理完畢， Program counter 可以讀取該位址並繼續執行。
      - mstatus
