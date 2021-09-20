@@ -8,13 +8,13 @@
  筆者先將 RISC-V 架構中 (Machine Mode) 與中斷、異常有關的暫存器都列出來，方便待會兒進行解說:
  - CSR
      - mtvec
-     當進入異常時， PC (Program counter) 會進入 mtvec 所指向的地址並繼續運行。
+     當進入異常時，PC (Program counter) 會進入 mtvec 所指向的地址並繼續運行。
      - mcause
      紀載異常的原因。
      - mtval
      紀載異常訊息。
      - mepc
-     進入異常前 PC 所指向的地址。若異常處理完畢， Program counter 可以讀取該位址並繼續執行。
+     進入異常前 PC 所指向的地址。若異常處理完畢，Program counter 可以讀取該位址並繼續執行。
      - mstatus
 進入異常時，硬體會更新 mstatus 寄存器的某些域值。
      - mie
@@ -81,13 +81,13 @@
 
 ![](https://i.imgur.com/zmuknQr.png)
 
-> mcause 的最高位 (MSB) 用來記錄是否為 interrupt ，其餘 31 位都用來表示異常編號。
+> mcause 的最高位 (MSB) 用來記錄是否為 interrupt，其餘 31 位都用來表示異常編號。
 #### 3. 更新 CSR Register (mepc)
 
-mepc Register 被用來存放跳入 Trap 前 PC 指向的指令位址，待異常處理結束後， PC 會將 mepc 存放的指令位址讀入並開始執行。
-需要注意的是， mepc 在中斷和異常發生時會有不同的行為:
+mepc Register 被用來存放跳入 Trap 前 PC 指向的指令位址，待異常處理結束後，PC 會將 mepc 存放的指令位址讀入並開始執行。
+需要注意的是，mepc 在中斷和異常發生時會有不同的行為:
 - 異常發生時
-異常發生時， mepc 會記錄 Program Counter 指向的指令位址，也就是出現異常的那條指令。
+異常發生時，mepc 會記錄 Program Counter 指向的指令位址，也就是出現異常的那條指令。
 - 中斷發生時
 當中斷發生時，mepc 會記錄 Program Counter 指向的位址的下一個指令位址，例如:
     1. 中斷發生! (PC = 0x1c)
@@ -96,19 +96,19 @@ mepc Register 被用來存放跳入 Trap 前 PC 指向的指令位址，待異�
     4. 處理完成，跳回正常狀態 (PC = mepc)
 - 特例
     若異常是由 ecall 或是 ebreak 造成的，則參照中斷發生時的情況處理。否則會造成 ecall 以及 ebreak 重複呼叫形成無窮迴圈。
-    > 關於 ecall 以及 ebreak ，請參考 RV32I 指令集。
+    > 關於 ecall 以及 ebreak，請參考 RV32I 指令集。
     > 補充: mepc register 也是一個可讀可寫的暫存器。因此，我們同樣可以利用軟體修改它的值。
 #### 4. 更新 CSR Register (mtval)
 
-mtval register 又稱為 mbadaddr register ，在 RISC-V 的規格書有定義:
+mtval register 又稱為 mbadaddr register，在 RISC-V 的規格書有定義:
 > 當進入異常時，硬體會自動更新 mtval register 的值，以紀錄造成異常發生的暫存器訪問地址或是指令編碼。
 
-從上面的敘述就可以知道， mtval 會有兩種寫入的 Case ，分別是:
+從上面的敘述就可以知道，mtval 會有兩種寫入的 Case，分別是:
 - 暫存器訪問造成的異常
     包括如硬件斷點、存取指令、儲存器讀寫時造成的異常。這時，硬體會將儲存器訪問的地址記錄到 mtval 當中。
 - 非法指令造成的異常
 
-    > 除了 RVC 指令集外，其他合法 RISC-V 指令集的 OPCODE 末兩碼都是 11 。
+    > 除了 RVC 指令集外，其他合法 RISC-V 指令集的 OPCODE 末兩碼都是 11。
         
    在這個情況中，硬體會將非法的指令編碼記錄到 mtval 當中。
 #### 5. 更新 CSR Register (mstatus)
@@ -119,7 +119,7 @@ mstatus 紀載了大量的資料，根據 RISC-V 架構的規定:
 ![format of mstatus](https://lists.riscv.org/g/tech-j-ext/attachment/9/0)
 
 - MIE
-    當 MIE 域的值為 1 時，為 Enable 。反之為 Disable 。
+    當 MIE 域的值為 1 時，為 Enable。反之為 Disable。
     > 簡單來說，就是決定處理器要不要受理中斷請求。
 - MPIE
 MPIE 用來存放異常發生前 MIE 域的值。當異常結束後就可以利用 MPIE 還原 MIE 的值。
@@ -135,18 +135,18 @@ MPIE 用來存放異常發生前 MIE 域的值。當異常結束後就可以利�
 
 #### 6. 退出異常狀態
 
-當異常處理程序完成後，需要從異常服務退出。在 RISC-V 架構中定義了一組用於退出異常的指令 (Trap-Return Instruction) ，包括:
+當異常處理程序完成後，需要從異常服務退出。在 RISC-V 架構中定義了一組用於退出異常的指令 (Trap-Return Instruction)，包括:
 1. MRET
 2. SRET
 3. URET
 
-分別對應了 Machine Mode, Supervisor Mode 以及 User Mode 。
+分別對應了 Machine Mode, Supervisor Mode 以及 User Mode。
 使用 MRET 指令退出異常後，硬體會做兩件事情:
 1. 從 mepc 指向的指令位址開始執行
 2. 更新 mstatus register
     同樣以 Machine Mode 為例:
     - 將 MIE 更新為 MPIE 的值。
-    - 將 MPIE 域的值更新為 1 。
+    - 將 MPIE 域的值更新為 1。
     > 注意! MIE 域僅是反映中斷是否接受處理，其控制權仍取決於 MIE Register 中的 MEIE 域。
 
 ## 總結
