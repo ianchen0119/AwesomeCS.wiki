@@ -295,12 +295,6 @@ ps -A
             fatal(creat(redir_stdout, 438), 1); /* replace stdout with redir */
         }
         fatal(execvp(*u, u), 1);
-        /*
-         *  因為筆者用了 malloc()，所以還在結束時做記憶體釋放，真 D 蠢。
-         */ 
-        for(int i =0;i<99;i++){
-            free(v[i]);s
-        }
     }
     ```
 
