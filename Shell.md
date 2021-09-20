@@ -236,7 +236,7 @@ ps -A
     1. `run()` 中的 `v` 變數為**指向 char pointer 的 array**，也就代表他是用來存放多個字串的，可以讓我們在解析 command 後把內容存進去。
     2. `u` 變數則是**指向 char pointer 的 pointer**，在這邊被用來指向 `v` 存放的最後一個字串。 
     3. 每次執行 for loop 都會將指標往前指，做到 parse command 的作用。
-    4. 下面的判斷式可以讓我們知道 **command 已經到頭了**（也就是剛剛提到的 `fgets(c + 1, sizeof(buf) - 1, stdin)`，大家應該還記得吧。）/ **遇到 pipe**。
+    4. 下面的判斷式可以讓我們知道 **command 已經到頭了** (也就是剛剛提到的 `fgets(c + 1, sizeof(buf) - 1, stdin)`，大家應該還記得吧。) 或是 **遇到 pipe**。
         ```c=
         if (is_delim(*c)) /* if NULL (start of string) or pipe: break */
         break;
@@ -249,7 +249,6 @@ ps -A
             c--;
         }
         u--;
-        *u = malloc(sizeof(char)*length+1);
         c++;
         strncpy(*u, c, length);
         u[length] = '\0';
@@ -300,6 +299,8 @@ ps -A
 
 ## 總結
 Jserv 老師在題目設計上的用心不言而喻，之前在修大學部的作業系統時，shell 跟 pipe ... 等觀念都只有在恐龍書上看到，所以筆者在看到這個作業時就把他拿來玩看看了，雖然正解只需要補齊大約 10 行程式碼，但要補出這短短的程式碼需要掌握 C 語言技巧並且理解 shell 的行為、如何使用 `fork()` 與 `exec()`。
+然後筆者在本文附上的個人解答其實不夠精簡，建議可以自行去 Trace 老師提供的[正解](https://github.com/sysprog21/concurrent-programs/blob/master/picosh/picosh.c)。
+
 此外，可能會有讀者想要問我為何不在 mini-riscv-os 中加入 Shell 的實作，主要是因為 mini-riscv-os 缺乏了這些要素:
 - File System (目前僅實作 Disk Driver，要實作檔案系統的話很多架構都需要重新考慮)
 - System call (目前有人提交 PR，但還不支援 exec 系統呼叫)
