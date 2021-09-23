@@ -87,7 +87,7 @@ RISC-V 定義了 MIP Register，可以用來查詢中斷的等待狀態。
 
 > !補充->中斷的優先級:
 > External > Software > Timer
-### 中斷嵌套
+### 巢狀中斷
 中斷嵌套的概念有點像是，進中斷 A 時又產生了中斷 B，為了幫助讀者，筆者在這邊附上作業系統層的 Nested Interrupt 概念圖:
 
 ![](https://i.imgur.com/sqQa2BB.jpg)
