@@ -1,5 +1,5 @@
 ### PIC
-PIC (Programmable Interrupt Controller) 是一個特殊用途的電路，可以幫助處理器處理不同來源的 (同時) 發生的中斷請求。它有助於確定 IRQ 的優先級，讓 CPU 執行切換到最合適的中斷處理程序。
+PIC (Programmable Interrupt Controller) 是一個特殊用途的電路，可以幫助處理器處理不同來源的 (同時) 發生的中斷請求。它有助於確定 IRQ 的優先級，讓 CPU 執行切換到最合適的中斷處理常式。
 ### Interrupt
 先重新複習 RISC-V 的中斷種類，可細分為幾大項:
 - Local Interrupt
