@@ -1,4 +1,4 @@
-GNU Debugger ， 簡稱 **GDB** ，是 GNU 軟體系統中的除錯器，由於其具有可移植的優點，在現今的主流處理器架構與作業系統平台上都可以看見 GDB 的身影。
+GNU Debugger，簡稱 **GDB**，是 GNU 軟體系統中的除錯器，由於其具有可移植的優點，在現今的主流處理器架構與作業系統平台上都可以看見 GDB 的身影。
 
 ### 使用 GDB 進行除錯
 
@@ -18,11 +18,11 @@ strip main
 
 ### 常見指令
 gdb 的常見指令如下:
-- help `h`: 顯示指令簡短說明，如: `help breakpoint` 。
-- file: 開啟檔案，等同於 `gdb filename` 。
+- help `h`: 顯示指令簡短說明，如: `help breakpoint`。
+- file: 開啟檔案，等同於 `gdb filename`。
 - run `r`: 繼續或是重新執行程式。
 - kill: 中止執行中的程式。
-- backtrace `bt`: 追蹤 Stack ，會顯示出上層所有 frame 的簡略資訊。
+- backtrace `bt`: 追蹤 Stack，會顯示出上層所有 frame 的簡略資訊。
 - print `p`: 印出變數內容。
 - list `l`: 印出程式碼。
 - whatis：印出變數的型態。例： whatis i，印出變數 i 的型態。
@@ -45,21 +45,21 @@ gdb 的常見指令如下:
   > 必須使用 up 回到上層的 frame 後，才能用 down 回到該層來。
 
 - display: 在遇到中斷點時，自動顯示特定變數的內容。
-- undisplay: 取消 `display` 。
+- undisplay: 取消 `display`。
 - commands: 在遇到中斷點時要自動執行的指令。
 - info: 顯示一些特定的資訊，如： 
-  - `info break` 顯示中斷點，
+  - `info break` 顯示中斷點。
   - `info share` 顯示共享函式庫資訊。
-- disable: 暫時關閉某個 breakpoint 或 display 。
+- disable: 暫時關閉某個 breakpoint 或 display。
 - enable: 將被暫時關閉的功能啟用。
-- clear/delete: 刪除某個 breakpoint 。
+- clear/delete: 刪除某個 breakpoint。
 - set: 設定特定參數，如: `set env` 設定/修改環境變數。
 - unset: 取消特定參數，如: `unset env` 刪除環境變數。
 - show: 顯示特定參數。如: `show environment` 顯示環境變數。
 - attach PID: 載入已執行中的程式以進行除錯。其中的 PID 可由 ps 指令取得。
 - detach PID: 釋放 attached program。
 - shell: 執行 Shell 指令，例如: `shell ls` 會呼叫 shell 並執行 ls 指令。
-- quit: 離開 gdb 。
+- quit: 離開 gdb。
 - `<Enter>`: 直接執行上個指令。
 
 ### 在程式中產生中斷點
@@ -97,15 +97,15 @@ main () at main.c:6
 (gdb) p val
 $1 = 42
 ```
-上面的範例告訴我們，當 Process 執行到第六行時收到了訊號 `SIGTRAP` ，接著我們可以使用 `p` 印出變數當前儲存的內容。
+上面的範例告訴我們，當 Process 執行到第六行時收到了訊號 `SIGTRAP`，接著我們可以使用 `p` 印出變數當前儲存的內容。
 
 ### TUI Mode
 
-如果覺得 GDB 的命列列模式不夠友善，我們也可以使用 GDB 提供的 TUI Mode 。該模式會顯示除錯中的程式碼，並且將當前執行的程式反白:
+如果覺得 GDB 的命列列模式不夠友善，我們也可以使用 GDB 提供的 TUI Mode。該模式會顯示除錯中的程式碼，並且將當前執行的程式反白:
 
 ![](https://jasonblog.github.io/note/gdb/images/Image%20007.png)
 
-要使用 TUI Mode ，有幾種方法:
+要使用 TUI Mode，有幾種方法:
 1. 使用命令:
   ```shell=
   gdb -tui
@@ -114,7 +114,7 @@ $1 = 42
   ```shell=
   gdbtui
   ```
-2. 進入 GDB 後使用組合鍵 `ctrl` + `x` + `a` ，如果要退出 TUI Mode 則再次使用組合鍵即可。
+2. 進入 GDB 後使用組合鍵 `ctrl` + `x` + `a`，如果要退出 TUI Mode 則再次使用組合鍵即可。
 
 ## 在嵌入式系統開發中使用 GDB
 
@@ -169,7 +169,7 @@ Breakpoint 2 at 0x80008f78: file trap.c, line 27.
 ```
 
 根據上面的範例，當虛擬機執行到 `trap.c` 的第 27 行時，整個工作都會被暫停下來直到我們按下 `c` (continue) 或是 `s` (step)。
-這麼做可以讓作業系統每一次發生中斷時都暫停執行，這時就可以利用 gdb 檢查 stack, 特定變數或是暫存器的狀態是否符合我們的預期。
+這麼做可以讓作業系統每一次發生中斷時都暫停執行，這時就可以利用 gdb 檢查 stack、特定變數或是暫存器的狀態是否符合我們的預期。
 
 
 ## Reference
