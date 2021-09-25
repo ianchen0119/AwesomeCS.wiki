@@ -35,7 +35,7 @@ GCC 是 GNU Compiler Collection 的簡稱，GCC 原本稱為 GNU C Compiler，�
     ```shell=
     gcc -o main main.o
     ```
-    得到可執行檔後，可以在命令列輸入以下指令執行程式:
+    得到可執行檔後，可以在 shell command 輸入以下命令執行程式:
     ```shell=
     ./main
     ```
@@ -123,7 +123,7 @@ gcc -UDEBUG -o main main.c
     ```shell=
     gcc -lpthread -o main.out main.c
     ```
-    需要注意的是，這裡的 Library name 不等於檔案名稱，在 Linux 下的庫文件都要使用 lib 開頭，其中 `*.so` 是動態庫，`*.a` 是靜態庫。
+    需要注意的是，這裡的 Library name 不等於檔案名稱，在 Linux 下的函式庫都要使用 lib 開頭，其中 `*.so` 是動態連結函式庫，`*.a` 是靜態連結函式庫。
     由此可知，把 File name 的 `lib` 和 `.so` 去掉就是 Library name 了。
 - `-L` 
     只要庫的存放路徑為:
@@ -147,7 +147,7 @@ Makefile 可以讓開發者省略複雜的編譯選項及參數，考慮以下�
     |   |-- node.c
     |   |-- node.h
 ```
-並且，在 `main.c` 中引用了 `linked-list.h`，當我們使用下面指令，就可以查找出 `main.c` 的依賴關係:
+並且，在 `main.c` 中引用了 `linked-list.h`，當我們使用下面命令，就可以查找出 `main.c` 的依賴關係:
 ```shell=
 gcc -MM main.c
 ```
