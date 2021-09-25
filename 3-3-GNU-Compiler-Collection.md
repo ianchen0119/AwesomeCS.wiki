@@ -3,7 +3,7 @@
 
 GCC 是 GNU Compiler Collection 的簡稱，GCC 原本稱為 GNU C Compiler，隨著時代演進，陸續支援 Fortran 、 Pascal 、 Objective-C 、 Java 、 Ada 、 Go 等程式語言，才改稱 GNU Compiler Collection。
 本篇文章只會探討 C 語言的部分，不會對其他程式語言多做介紹。
-> 如果還不熟 GNU 計畫，請參考[UNIX、BSD 與 Linux 的愛恨情仇](https://hackmd.io/M0iCNcNTSJq6XEs9RB-ELA)。
+> 關於 GNU 計畫，可參考未來幾天會發出的 [UNIX、BSD 與 Linux 的愛恨情仇](#)一文。
 
 ## C 語言的編譯流程
 ![](https://www3.ntu.edu.sg/home/ehchua/programming/cpp/images/GCC_CompilationProcess.png)
@@ -23,13 +23,13 @@ GCC 是 GNU Compiler Collection 的簡稱，GCC 原本稱為 GNU C Compiler，�
     ```shell=
     gcc -S -I./src main.c -o main.s
     ```
-    - `-S` 告知編譯器僅對 C 語言做編譯
+    - `-S` 僅輸出 C 程式對應的組合語言
 3. 組譯
     經過編譯後，我們會得到組合語言檔案，也就是 `*.s` 檔案。不過，若要讓電腦能夠執行我們的程式碼，我們仍需要將其轉換成機器碼。
     ```shell=
     gcc -c main.s -o main.o
     ```
-    - `-c` 告知編譯器僅對 C 語言做彙編
+    - `-c` 僅編譯 C 程式，但不連結，即輸出對應的目標碼
 4. 連結
     連結會將多個目標文件或是 library 連結成可執行檔。
     ```shell=
@@ -49,7 +49,6 @@ GCC 是 GNU Compiler Collection 的簡稱，GCC 原本稱為 GNU C Compiler，�
 ## 其他常見參數
 
 除了最基本的編譯，當然還要學習其他 GCC 內建的強大功能!
-俗話說的好: 寫最爛的 Code，裝最牛的逼。
 
 ### 程式最佳化
 GCC 可以針對不同的處理器架構對程式進行[最佳化](https://www.zhihu.com/question/27090458):
@@ -118,21 +117,21 @@ gcc -UDEBUG -o main main.c
 
 ### 標頭檔目錄
 
-剛剛已經在**預處理**的部分提到 `-I` 的用途。此外，GCC 在編譯程式時只預設引入一部份的標頭檔，如果程式需要使用特別的庫進行編譯，可以使用 `-l` 與 `-L` 參數:
+剛剛已經在**預處理**的部分提到 `-I` 的用途。此外，GCC 在編譯程式時只預設引入一部份的標頭檔，如果程式需要使用特別的 Library 進行編譯，可以使用 `-l` 與 `-L` 參數:
 - `-l` 告知 GCC 編譯程式時需要使用這個 Library :
     以 POSIX Thread 為例:
     ```shell=
     gcc -lpthread -o main.out main.c
     ```
-    需要注意的是，這裡的庫名稱不等於檔案名稱，在 Linux 下的庫文件都要使用 lib 開頭，其中 `*.so` 是動態庫，`*.a` 是靜態庫。
-    由此可知，把庫文件名的 `lib` 和 `.so` 去掉就是庫名了。
+    需要注意的是，這裡的 Library name 不等於檔案名稱，在 Linux 下的庫文件都要使用 lib 開頭，其中 `*.so` 是動態庫，`*.a` 是靜態庫。
+    由此可知，把 File name 的 `lib` 和 `.so` 去掉就是 Library name 了。
 - `-L` 
     只要庫的存放路徑為:
     - /lib
     - /usr/lib
     - /usr/local/lib
     
-    都可以直接使用 `-l` 進行連結，換句話說，如果 Library 的位置並非上述的目錄，我們就需要用 `-L` 告知 GCC 庫文件所在的目錄位置:
+    都可以直接使用 `-l` 進行連結，換句話說，如果 Library 的位置並非上述的目錄，我們就需要用 `-L` 告知 GCC Library File 所在的目錄位置:
     ```shell=
     gcc -lsum -L/home/gtwang/lib -o main.out main.c
     ```
@@ -165,7 +164,6 @@ main.o: main.c linked-list.h node.h
 gcc -M main.c
 ```
 > 關於依賴關係，還有相當多種參數可以玩，詳細資訊可以參考 Reference 的最後一項。
-
 
 ## Reference
 
