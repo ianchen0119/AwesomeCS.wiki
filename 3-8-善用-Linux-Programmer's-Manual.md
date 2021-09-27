@@ -8,7 +8,7 @@ Linux man-pages 詳述了 Linux kernel 以及 GNU C library 提供的 user-space
 7. Overview, conventions, and miscellaneous
 8. System management commands
 
-## 案例
+## 實際案例
 UNIX-Like 的作業系統幾乎都內建了 Programmer's Manual ，它可以幫助我們查找 C 語言函式的定義。
 假設，我想知道 `sem_init()` 的定義，我們可以直接在終端機輸入:
 ```
