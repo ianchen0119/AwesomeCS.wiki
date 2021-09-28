@@ -1,12 +1,21 @@
 Linux man-pages 詳述了 Linux kernel 以及 GNU C library 提供的 user-space API ，其主要分為 8 個章節，章節的主題如下:
-1. User commands (Programs)
-2. System calls
-3. Library calls
-4. Special files (devices)
-5. File formats and configuration files
-6. Games
-7. Overview, conventions, and miscellaneous
-8. System management commands
+
+1\. User commands (Programs)
+
+2\. System calls
+
+
+3\. Library calls
+
+4\. Special files (devices)
+
+5\. File formats and configuration files
+
+6\. Games
+
+7\. Overview, conventions, and miscellaneous
+
+8\. System management commands
 
 ## 實際案例
 UNIX-Like 的作業系統幾乎都內建了 Programmer's Manual ，它可以幫助我們查找 C 語言函式的定義。
