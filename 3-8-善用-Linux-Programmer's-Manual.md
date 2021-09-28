@@ -1,4 +1,4 @@
-Linux man-pages 詳述了 Linux kernel 以及 GNU C library 提供的 user-space API ，其主要分為 8 個章節，章節的主題如下:
+Linux man-pages 提供與 Linux kernel 以及 GNU C library 提供的 user-space API 有關的詳細資訊，其主要分為 8 個章節，主題如下:
 
 1\. User commands (Programs)
 
@@ -17,14 +17,14 @@ Linux man-pages 詳述了 Linux kernel 以及 GNU C library 提供的 user-space
 8\. System management commands
 
 ## 實際案例
-UNIX-Like 的作業系統幾乎都內建了 Programmer's Manual ，它可以幫助我們查找 C 語言函式的定義。
-假設，我想知道 `sem_init()` 的定義，我們可以直接在終端機輸入:
+Unix-like 的作業系統幾乎都內建了 Programmer's Manual，它可以幫助我們查找 C 語言函式的定義。
+若我想知道 `sem_init()` 的定義，便可以直接在終端機輸入以下命令:
 ```
 man sem_init
 ```
 ![](https://i.imgur.com/vZkWa4a.png)
 
-透過上圖可得知， `sem_init()` 屬於函式庫呼叫，因為其標記為 **SEM_INIT(3)** ，且詳述了它被實作於哪一個函示庫以及該如何使用 (填入函式參數等等)。
+上圖 **SEM_INIT(3)** 之中的數字 **3** 表示 `sem_init()` 屬於函式庫呼叫，並且詳述了它被實作於哪一個函式庫以及使用方式 (呼叫函式時應傳入的參數以及應用場景等)。
 
 ## 安裝
 如果你無法在 Linux 作業系統查閱 Man pages ，請使用以下命令安裝:
@@ -45,6 +45,25 @@ man -a keyword
 2\. 列出符合關鍵字的檔案路徑，並詢問是否要開啟該檔案:
 ```sh
 man -K keyword
+```
+
+3\. 列出所在章節/查詢指定章節
+以 `pritf` 為例，在輸入命令時加入 `-aw` 參數，man page 就會回傳 pritf 所在的章節。
+```sh
+man -aw printf
+```
+```
+/usr/share/man/man1/printf.1
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/share/man/man1/printf.1
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/share/man/man3/printf.3
+```
+查詢結果顯示它會出現在 man page 當中的第一章和第三章，若我們想要查詢的是 Library call，則可以在查詢目標之前加入指定章節：
+```sh
+man 3 printf
+```
+若你覺得麻煩不想分開查閱，也可以在命令加入 `-a` 參數一次查看所有內容：
+```
+man -a printf
 ```
 ## Reference
 - [man-pages(7) — Linux manual page](https://man7.org/linux/man-pages/man7/man-pages.7.html)
