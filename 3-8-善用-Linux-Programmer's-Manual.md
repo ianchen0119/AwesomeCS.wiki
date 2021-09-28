@@ -4,7 +4,6 @@ Linux man-pages 詳述了 Linux kernel 以及 GNU C library 提供的 user-space
 
 2\. System calls
 
-
 3\. Library calls
 
 4\. Special files (devices)
