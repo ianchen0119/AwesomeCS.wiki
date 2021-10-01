@@ -127,7 +127,7 @@ ps -A
 ```
 
 1. 首先看到 `main()` :
-    ```c=
+    ```c
     int main()
     {
         while (1) {
@@ -146,7 +146,7 @@ ps -A
     我們可以得知 main() 會重複執行 while loop 的內容：
     - 執行 `prompt()`
     
-        ```c=
+        ```c
         /*
          *  印出 $
          */ 
@@ -161,7 +161,7 @@ ps -A
 2. 運行 `run()` ：
     - 在查看 `run()` 的原始碼之前，我們先看到其他定義好的 static 函式，這些函式會被 `run()` 呼叫，幫助 shell 判斷特殊的 token 以及印出錯誤訊息：
     
-    ```c=
+    ```c
     /* Display error message, optionally - exit */
     static void fatal(int retval, int leave)
     {
@@ -195,7 +195,7 @@ ps -A
     ```
     - `run()` 中的字串處理
     
-    ```c=
+    ```c
     size_t length;
     char *redir_stdin = NULL, *redir_stdout = NULL;
     int pipefds[2] = {0, 0}, outfd = 0;
@@ -237,13 +237,13 @@ ps -A
     1. `run()` 中的 `v` 變數為**指向 char pointer 的 array**，也就代表他是用來存放多個字串的，可以讓我們在解析 command 後把內容存進去。
     2. `u` 變數則是**指向 char pointer 的 pointer**，在這邊被用來指向 `v` 存放的最後一個字串。 
     3. 每次執行 for loop 都會將指標往前指，做到 parse command 的作用。
-    4. 下面的判斷式可以讓我們知道 **command 已經到頭了** (也就是剛剛提到的 `fgets(c + 1, sizeof(buf) - 1, stdin)`，大家應該還記得吧。) 或是 **遇到 pipe**。
-        ```c=
+    4. 下面的判斷式可以讓我們知道 **command 已經到頭了** (也就是剛剛提到的 `fgets(c + 1, sizeof(buf) - 1, stdin)`) 或是 **遇到 pipe**。
+        ```c
         if (is_delim(*c)) /* if NULL (start of string) or pipe: break */
         break;
         ```
     5. 接著這邊是小考的作答區，主要是做一些字串的處理，`!is_special(*c)` 會在字元為一般字母時成立。當條件成立以後，筆者讓指標持續移動直到遇到特定字元，這時候我們就可以確定指標之後的 `length` 個字元就是我們要的命令：
-    ```c=
+    ```c
     length = 0;
         while(!is_special(*c)){
             length++;
@@ -256,7 +256,7 @@ ps -A
     ```
     - 處理 pipe 與執行
     剩下的部分就是做 pipe 以及 redir 的後續處理，最後在使用 `execvp` 執行我們一開始輸入的 command:
-    ```c=
+    ```c
         if (*c) {
             pipe(pipefds);
             outfd = pipefds[1]; /* write end of the pipe */
