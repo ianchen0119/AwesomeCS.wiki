@@ -3,10 +3,10 @@
 常見的資料傳輸方式有兩種:
 - Serial
     將一串資料拆成多個資料，一次傳一個資料。
-    pros: `成本低`。
+    - pros: `成本低`
 - Parallel
     有多條傳輸線，因此可以一次傳輸一串資料。
-    pros: `快`。
+    - pros: `快`
     
 ## 傳輸速率
 
@@ -14,6 +14,7 @@
 - Bit rate: 每秒可以傳送的資料量
 
 以資工人的角度來看，我們比較不需在意從 Tx 到 Rx 中間的資訊量傳送速度 (Baud rate)，像是: 如果連續傳送兩個 `1`，在這兩個 `1` 之間肯定不會是無間格或是無辨識訊號的，有可能會利用波型變化告訴 Rx 這是不同的訊號。因此，我們平常看到/在意的傳輸數率通常是 `Bit rate`。
+
 ## UART
 
 UART (Universal Asynchronous Receiver/Transmitter)是一種異步收發傳輸器，它可以將數據透過串列通訊和平行通訊間作傳輸轉換。
@@ -22,8 +23,8 @@ UART (Universal Asynchronous Receiver/Transmitter)是一種異步收發傳輸器
 
 ![數據傳輸模型](https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/UART_timing_diagram.svg/1200px-UART_timing_diagram.svg.png)
 
-在嵌入式設備上，我們所使用的 UART 都是利用寫好的 IP 。
-若我們要自己實現 UART protocol ，就必須根據 UART 的規則在 GPIO 上實現其邏輯。
+在嵌入式設備上，我們所使用的 UART 都是利用寫好的 IP。
+若我們要自己實現 UART protocol，就必須根據 UART 的規則在 GPIO 上實現其邏輯。
 
 ## mini-riscv-os
 
@@ -31,7 +32,7 @@ UART (Universal Asynchronous Receiver/Transmitter)是一種異步收發傳輸器
 由於 mini-riscv-os 被設計來執行在 QEMU 的 Virt 虛擬機上面，所以有關記憶體映射的操作都應該參考 Virt 原始碼中的定義。
 以 UART 為例，記憶體會從 `0x10000000` 開始映射:
 
-```
+```c
 0x10000000 THR (Transmitter Holding Register) 同時也是 RHR (Receive Holding Register)
 0x10000001 IER (Interrupt Enable Register)
 0x10000002 ISR (Interrupt Status Register)
@@ -55,7 +56,7 @@ UART (Universal Asynchronous Receiver/Transmitter)是一種異步收發傳輸器
 > 什麼是`記憶體映射`呢?
 > 可以參考 [MMIO](https://kknews.cc/zh-tw/digital/8prvz3e.html)。
 
-如果希望作業系統印出字元，則需要往 UART 的 THR 送資料。在這之前，我們需要檢查 UART 傳送區是否為空，也就是確認 LSR 是否為 `1` 。
+如果希望作業系統印出字元，則需要往 UART 的 THR 送資料。在這之前，我們需要檢查 UART 傳送區是否為空，也就是確認 LSR 是否為 `1`。
 ```c
 // os.c
 int lib_putc(char ch)
@@ -74,7 +75,7 @@ void lib_puts(char *s) {
 }
 ```
 利用指標做處理，便能將一長串資料分開來傳送。
-看到這邊， `Hello OS!` 就順利完成了:
+做到這步，`Hello OS!` 就順利完成了:
 
 ```c=
 int os_main(void)
@@ -88,7 +89,7 @@ int os_main(void)
 ### Bootloader
 
 即使程式碼完成了，也不代表丟到虛擬機器上它就會自己跑起來。
-如同運行在大眾使用的電腦的作業系統，在開機時也同樣需要有程式將作業系統引導至記憶體上才能夠順利啟動，這樣的程式就是 Bootloader 。
+如同運行在大眾使用的電腦的作業系統，在開機時也同樣需要有程式將作業系統引導至記憶體上才能夠順利啟動，這樣的程式就是 Bootloader。
 
 mini-riscv-os 的 Bootloader 是使用 RISC-V 的組合語言所撰寫:
 ```assembly
@@ -124,7 +125,7 @@ stacks:
 1. 首先，讀取當前的硬體執行緒的序號
 2. 以這個序號為基準，算出 Stack pointer 的位址
 3. 因為 mini-riscv-os 只支援單個硬體直行緒，所以我們要確保只有 hart 0 會進到我們的主程式 `os_main()`
-4. `j  os_main` 這條指令會讓處理器跳到 C 檔案中定義的 `os_main()` ，此時，作業系統就順利完成載入的工作了!
+4. `j  os_main` 這條指令會讓處理器跳到 C 檔案中定義的 `os_main()`，此時，作業系統就順利完成載入的工作了!
 > 其他 Hart (硬體執行緒) 都會待在 park 中不斷地循環。
 ## Reference
 
