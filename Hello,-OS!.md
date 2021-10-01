@@ -13,32 +13,23 @@
 - Baud rate: 每秒可以傳送的資訊量
 - Bit rate: 每秒可以傳送的資料量
 
-以資工人的角度來看，我們比較不需在意從 Tx 到 Rx 中間的資訊量傳送速度 (Baud rate)，像是: 如果連續傳送兩個 `1` ，在這兩個 `1` 之間肯定不會是無間格或是無辨識訊號的，有可能會利用波型變化告訴 Rx 這是不同的訊號。因此，我們平常看到/在意的傳輸數率通常是 `Bit rate` 。
-
+以資工人的角度來看，我們比較不需在意從 Tx 到 Rx 中間的資訊量傳送速度 (Baud rate)，像是: 如果連續傳送兩個 `1`，在這兩個 `1` 之間肯定不會是無間格或是無辨識訊號的，有可能會利用波型變化告訴 Rx 這是不同的訊號。因此，我們平常看到/在意的傳輸數率通常是 `Bit rate`。
 ## UART
 
-UART 是屬於 Serial transmission 的一種傳輸方式。
 UART (Universal Asynchronous Receiver/Transmitter)是一種異步收發傳輸器，它可以將數據透過串列通訊和平行通訊間作傳輸轉換。
 
-如下圖，通用異步接受器-發送器(UART)把資料的字節按照順序發送。另一端的 UART 再將資料還原。每個 UART 都包含了一個移位暫存器。
+如下圖，通用異步接受器-發送器 (UART) 把資料的字節按照順序發送。另一端的 UART 再將資料還原。每個 UART 都包含了一個移位暫存器。
 
 ![數據傳輸模型](https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/UART_timing_diagram.svg/1200px-UART_timing_diagram.svg.png)
 
 在嵌入式設備上，我們所使用的 UART 都是利用寫好的 IP 。
 若我們要自己實現 UART protocol ，就必須根據 UART 的規則在 GPIO 上實現其邏輯。
 
-## QEMU
-
-> QEMU is a generic and open source machine emulator and virtualizer.
-> -- [qemu.org](https://www.qemu.org/)
-
-QEMU 讓我們可以在 A 架構的電腦上運行 B 架構的程式碼甚至是作業系統，對於嵌入式系統的開發者來說是個非常方便的工具。
-
 ## mini-riscv-os
 
 在 mini-risc-v 這個迷你作業系統中，使用 UART 實作字元傳輸的功能，我們可以參考其原始碼一探究竟。
-
-UART 記憶體會從 `0x10000000` 開始映射:
+由於 mini-riscv-os 被設計來執行在 QEMU 的 Virt 虛擬機上面，所以有關記憶體映射的操作都應該參考 Virt 原始碼中的定義。
+以 UART 為例，記憶體會從 `0x10000000` 開始映射:
 
 ```
 0x10000000 THR (Transmitter Holding Register) 同時也是 RHR (Receive Holding Register)
@@ -62,10 +53,10 @@ UART 記憶體會從 `0x10000000` 開始映射:
 ```
 
 > 什麼是`記憶體映射`呢?
-> 可以參考 [MMIO](https://kknews.cc/zh-tw/digital/8prvz3e.html) 。
+> 可以參考 [MMIO](https://kknews.cc/zh-tw/digital/8prvz3e.html)。
 
 如果希望作業系統印出字元，則需要往 UART 的 THR 送資料。在這之前，我們需要檢查 UART 傳送區是否為空，也就是確認 LSR 是否為 `1` 。
-```c=
+```c
 // os.c
 int lib_putc(char ch)
 {
@@ -75,8 +66,8 @@ int lib_putc(char ch)
 }
 ```
 
-有了基本的 UART 字元傳送功能後，我們還需要有函式處理印出的功能:
-```c=
+有了基本的 UART 字元傳送功能後，我們還需要有函式處理輸出的功能:
+```c
 // os.c
 void lib_puts(char *s) {
 	while (*s) lib_putc(*s++);
@@ -94,12 +85,12 @@ int os_main(void)
 }
 ```
 
-## Bootloader
+### Bootloader
 
 即使程式碼完成了，也不代表丟到虛擬機器上它就會自己跑起來。
 如同運行在大眾使用的電腦的作業系統，在開機時也同樣需要有程式將作業系統引導至記憶體上才能夠順利啟動，這樣的程式就是 Bootloader 。
 
-本專案的 Bootloader 是由 RISC-V 的組合語言所撰寫:
+mini-riscv-os 的 Bootloader 是使用 RISC-V 的組合語言所撰寫:
 ```assembly
 .equ STACK_SIZE, 8192
 
@@ -131,10 +122,10 @@ stacks:
 ```
 工作原理大致如下:
 1. 首先，讀取當前的硬體執行緒的序號
-2. 對這個序號做位移，當作 Stack 的容量
+2. 以這個序號為基準，算出 Stack pointer 的位址
 3. 因為 mini-riscv-os 只支援單個硬體直行緒，所以我們要確保只有 hart 0 會進到我們的主程式 `os_main()`
 4. `j  os_main` 這條指令會讓處理器跳到 C 檔案中定義的 `os_main()` ，此時，作業系統就順利完成載入的工作了!
-
+> 其他 Hart (硬體執行緒) 都會待在 park 中不斷地循環。
 ## Reference
 
 - [NCTU OCW](https://ocw.nctu.edu.tw/course_detail-v.php?bgid=9&gid=0&nid=572&v5=9yLnyc3JBvE)
