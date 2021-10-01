@@ -31,7 +31,7 @@ UART (Universal Asynchronous Receiver/Transmitter)是一種異步收發傳輸器
 由於 mini-riscv-os 被設計來執行在 QEMU 的 Virt 虛擬機上面，所以有關記憶體映射的操作都應該參考 Virt 原始碼中的定義。
 以 UART 為例，記憶體會從 `0x10000000` 開始映射:
 
-```
+```c
 0x10000000 THR (Transmitter Holding Register) 同時也是 RHR (Receive Holding Register)
 0x10000001 IER (Interrupt Enable Register)
 0x10000002 ISR (Interrupt Status Register)
@@ -44,7 +44,7 @@ UART (Universal Asynchronous Receiver/Transmitter)是一種異步收發傳輸器
 
 對應的原始碼如下:
 
-```c=
+```c
 // os.c
 #define UART 0x10000000
 #define UART_THR (uint8_t *)(UART + 0x00) // THR:transmitter holding register
