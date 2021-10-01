@@ -72,18 +72,19 @@ RISC-V 是由 UC Berkeley 發展的 ISA，其官方規格書僅有 200 多頁的
 
 ### 學習作業系統，從自幹開始!
 以自幹作業系統為目標，學習作業系統的導論並閱讀作業系統的專案原始碼理解實作原理。
+
 - [教練，我想自幹作業系統!](https://github.com/ianchen0119/AwesomeCS/wiki/%E6%95%99%E7%B7%B4%EF%BC%8C%E6%88%91%E6%83%B3%E8%87%AA%E5%B9%B9%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1!)
 - [UNIX、BSD 與 Linux 的愛恨情仇](https://github.com/ianchen0119/AwesomeCS/wiki/UNIX%E3%80%81BSD-%E8%88%87-Linux-%E7%9A%84%E6%84%9B%E6%81%A8%E6%83%85%E4%BB%87)
 - [Hello, OS!](https://github.com/ianchen0119/AwesomeCS/wiki/Hello,-OS!)
 - [動態記憶體分配](https://github.com/ianchen0119/AwesomeCS/wiki/%E5%8B%95%E6%85%8B%E8%A8%98%E6%86%B6%E9%AB%94%E5%88%86%E9%85%8D)
-- [中斷與異常](https://github.com/ianchen0119/AwesomeCS/wiki/%E4%B8%AD%E6%96%B7%E8%88%87%E7%95%B0%E5%B8%B8)
 - [學習上下文交換](https://github.com/ianchen0119/AwesomeCS/wiki/%E5%AD%B8%E7%BF%92%E4%B8%8A%E4%B8%8B%E6%96%87%E4%BA%A4%E6%8F%9B)
 - [關於任務排程](https://github.com/ianchen0119/AwesomeCS/wiki/%E9%97%9C%E6%96%BC%E4%BB%BB%E5%8B%99%E6%8E%92%E7%A8%8B)
-- [淺談檔案系統](https://github.com/ianchen0119/AwesomeCS/wiki/%E6%B7%BA%E8%AB%87%E6%AA%94%E6%A1%88%E7%B3%BB%E7%B5%B1)
+- [中斷與異常](https://github.com/ianchen0119/AwesomeCS/wiki/%E4%B8%AD%E6%96%B7%E8%88%87%E7%95%B0%E5%B8%B8)
 - [軟體與硬體的距離](https://github.com/ianchen0119/AwesomeCS/wiki/%E8%BB%9F%E9%AB%94%E8%88%87%E7%A1%AC%E9%AB%94%E7%9A%84%E8%B7%9D%E9%9B%A2)
+- [淺談檔案系統](https://github.com/ianchen0119/AwesomeCS/wiki/%E6%B7%BA%E8%AB%87%E6%AA%94%E6%A1%88%E7%B3%BB%E7%B5%B1)
 - [Shell](https://github.com/ianchen0119/AwesomeCS/wiki/Shell)
-- [Microkernel](https://github.com/ianchen0119/AwesomeCS/wiki/Microkernel)
 - [淺談特權模式與模式切換](https://github.com/ianchen0119/AwesomeCS/wiki/%E6%B7%BA%E8%AB%87%E7%89%B9%E6%AC%8A%E6%A8%A1%E5%BC%8F%E8%88%87%E6%A8%A1%E5%BC%8F%E5%88%87%E6%8F%9B)
+- [Microkernel](https://github.com/ianchen0119/AwesomeCS/wiki/Microkernel)
 
 
 ### 並行程式設計 (使用 C 語言)
