@@ -21,22 +21,22 @@ Shell 是一套能夠監聽使用者命令、解析命令再告知作業系統�
 通常來說，系統都會支援以下萬用字元
 1. `*` -- 表示不限長度的任何字元
 
-    ```shell=
+    ```shell
     cat *.html
     ```
 2. `?` -- 表示任一字元
-    ```shell=
+    ```shell
     cat in?ex.html
     ```
 3. `[]` -- 表示中括號內的其中一個字元
-    ```shell=
+    ```shell
     cat index[12].html
     ```
 ### 特殊字元
 1. `\` -- 取消後面字元的意義
     假設我希望印出 `*` 字元的內容，就不能直接使用 `*`，因為該符號已經是萬用字元了。這時候，可以這樣做：
 
-    ```shell=
+    ```shell
     echo \* star \*
     ```
 2. `'` -- 取消字串中的特殊意義
@@ -48,26 +48,26 @@ Shell 是一套能夠監聽使用者命令、解析命令再告知作業系統�
 ![](https://i.imgur.com/elYvqJt.png)
 
 pipe 可以讓使用者連結多個命令，參考以下命令：
-```shell=
+```shell
 cat file_1 | sort
 ```
 在不使用 pipe `|` 時，cat 會將 file_1 的內容輸出到終端機上。使用 pipe 後，cat 的輸出會作為 sort 程式的輸入，等到排序完成後才做輸出。
 ### redirection
 我們可以利用轉向符號 `>` 與 `<` 改變終端機輸出與輸入的對象。
 1. 輸出轉向
-    ```shell=
+    ```shell
     cat file_1 > file_2
     ```
     將 file_1 的內容輸出到 file_2。
     ![](https://i.imgur.com/glDWLlF.png)
 2. 輸出附加轉向
-    ```shell=
+    ```shell
     cat file_1 >> file_2
     ```
     如果 file_2 原先就有內容且使用者需要保留該資料，可以使用 `>>` 讓 file_1 的內容接續到 file_2 的內容後面。
 3. 輸入轉向
-    ```shell=
-    cat <file_1 >file_2 
+    ```shell
+    cat < file_1 > file_2 
     ```
     輸入轉向會將原來由鍵盤輸入的資料改為使用者指定的周邊、檔案替代。
     上面的命令會將 file_1 作為輸入並輸出到 file_2 上面。
@@ -99,7 +99,7 @@ lsof -c chrome
 - [ps](https://swsmile.info/post/linux%E6%93%8D%E4%BD%9C-%E6%9F%A5%E7%9C%8B%E5%BD%93%E5%89%8D%E6%89%80%E6%9C%89%E8%BF%9B%E7%A8%8B/)
 > 查看目前執行中的 Process。
 
-```shell=
+```shell
 ps -A
 ```
 
