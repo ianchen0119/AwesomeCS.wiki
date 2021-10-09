@@ -1,11 +1,11 @@
-Mircokernel (微核心)是作業系統核心架構的一種，其設計理念是盡可能的精簡作業系統核心的體積，只保留最必要的基礎功能:
+Mircokernel (微核心) 是作業系統核心架構的一種，其設計理念是盡可能的精簡作業系統核心的體積，只保留最必要的基礎功能:
 - 記憶體管理
 - 系統呼叫
 - 行程間通訊
 - 執行緒管理
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/OS-structure.svg/1200px-OS-structure.svg.png)
-從上圖可以清楚看到 Microkernel 與 monolithic kernel 的差異， Microkernel 大量的精簡 Kernel 的工作，將檔案系統、設備驅動都挪到了 User space 並利用了 IPC 讓這些行程能夠做溝通。
+從上圖可以清楚看到 Microkernel 與 monolithic kernel 的差異， Microkernel 大量的精簡 Kernel 的工作，將檔案系統、設備驅動都挪到了 User space 並利用了 IPC 讓行程之間能夠做溝通。
 
 本篇文會向大家介紹 Microkernel 的歷史與應用場景。
 ## Microkernel 的歷史
@@ -44,7 +44,8 @@ POSIX 這個名稱是由理察·斯托曼應 IEEE 所要求而提議的一個簡
 
 ![](https://source.android.com/security/images/trustyOverview_900w.png)
 
-以上圖為例， AOSP 採用 Trusty kernel 做為 TEE 核心， TEE 核心是用來預防原架構下的作業系統被入侵，所以用它來保護敏感的資料，限制 CPU 無法存取外一個 OS 的記憶體區段以達到保護的功效，敏感的資料包括:
+以上圖為例， AOSP 採用 Trusty kernel 做為 TEE 核心，TEE 核心能夠保護敏感的資料以預防原架構下的作業系統被入侵時，敏感資料也遭到竊取。
+其工作原理為限制 CPU 無法存取外一個 OS 的記憶體區段以達到保護的功效，敏感的資料包括:
 - 指紋
 - 電子交易資訊
 - 信用卡卡號
