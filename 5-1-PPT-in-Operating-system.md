@@ -1,7 +1,7 @@
 在學習並行程式設計之前，我們需要先了解 Program 、 Process 、 Thread 的定義，這邊筆者舉一個簡單的例子:
-> 當我們開啟 APP 時， APP 會被載入到 Memory 中，而執行中的 APP 在一般情況下僅有一個執行緒 (Thread) 。
+> 當我們開啟 APP 時，APP 會被載入到 Memory 中，而執行中的 APP 在一般情況下僅有一個執行緒 (Thread)。
 
-在上面的例子中，尚未執行的 APP 就是 `Program` ，執行中的 APP 則是 `Process` 。
+在上面的例子中，尚未執行的 APP 就是 `Program`，執行中的 APP 則是 `Process`。
 ## Program
 
 Program 在 Operating System 這門學科中並沒有太多的介紹，讀者可以把 Program 當成是可執行檔 (`*.out`, `*.elf`, `*.exe`...) 即可。
@@ -10,7 +10,7 @@ Program 在 Operating System 這門學科中並沒有太多的介紹，讀者可
 
 ![](https://i.imgur.com/8UADRS4.png)
 
-考慮上圖， Process 在執行時，狀態會不斷的改變， Process 的狀態共有：
+考慮上圖，Process 在執行時，狀態會不斷的改變，Process 的狀態共有：
 
 - new： Process 被初始化。
 - running： 正在被處理。
@@ -22,7 +22,7 @@ Program 在 Operating System 這門學科中並沒有太多的介紹，讀者可
 
 > 以 32 位元的電腦為例，每個暫存器有 32 個位元可以利用，這也代表它做多可以定址 4GB 的記憶體位置。
 
-下圖反映了當作業系統運行時， RAM 是如何被分配的:
+下圖反映了當作業系統運行時，RAM 是如何被分配的:
 
 ![Memory Layout](https://i.imgur.com/uorBPcd.png)
 
@@ -46,7 +46,7 @@ Program 在 Operating System 這門學科中並沒有太多的介紹，讀者可
     
 ## Process ID
 
-為了方便追蹤每個 Process ，作業系統會分配給每個 Process 一個獨立的 ID (又稱 Process ID)。此外 Process 也會有一個紀錄 Parent PID 的 PPID 。
+為了方便追蹤每個 Process，作業系統會分配給每個 Process 一個獨立的 ID (又稱 Process ID)。此外 Process 也會有一個紀錄 Parent PID 的 PPID。
 ```c=
 #include <unistd.h>
 pid_t get_pid(void);
@@ -83,7 +83,7 @@ int main(void)
 ```
 > 補充 1 :
 > 你可能會問 `get_pid()` 與 `pthread_self()` 都會返回 PID 阿，那差別在哪?
-> 答: POSIX Thread 是 User-level 的 Thread 而 get_pid() 可以查詢 Kernel-level 的 Process ID 。
+> 答: POSIX Thread 是 User-level 的 Thread 而 get_pid() 可以查詢 Kernel-level 的 Process ID。
 > 補充 2 :
 > `pthread_self()` 的定義也可以在 Linux Programmer's Manual 中查到:
 > 
@@ -98,7 +98,7 @@ int main(void)
 
     ![](https://i.imgur.com/8UADRS4.png)
 - File Descriptors 
-    該 Process 使用到的 File 。
+    該 Process 使用到的 File。
     > 注意!這裡的 File 是指檔案，而非文件。
     > 在 UNIX 的設計中，[所有東西都是**檔案**](https://en.wikipedia.org/wiki/Everything_is_a_file)!
 - Arguments - 一個存放參數的文字列表，不同的程式語言都有不同的參數代入方法，以 C 語言為例:
@@ -134,7 +134,7 @@ int main(void)
 
 ## Thread
 
-Thread 是可被作業系統排程的最小單位，它被包含在 Process 中，一個 Process 可以擁有多個 Thread 。
+Thread 是可被作業系統排程的最小單位，它被包含在 Process 中，一個 Process 可以擁有多個 Thread。
 > 像是前面提到的 POSIX Thread 便可以讓我們撰寫具有多個執行緒的程式。
 
 Thread 包含了以下內容:
@@ -169,21 +169,21 @@ Thread 包含了以下內容:
 - 前者由程式編寫者分配，後者由作業系統分配。
 - 作業系統察覺不到 User-level thread 的存在。
 
-舉一個例子，假設有兩個 Process 存在，前者有 3 條 Thread ，後者有 2 條 Thread 。
+舉一個例子，假設有兩個 Process 存在，前者有 3 條 Thread，後者有 2 條 Thread。
 如果作業系統採取均勻分配處理器資源的話，在不同的 Case 下會形成巨大的效能差異:
 - User-level thread
     因為作業系統無法察覺 User-level thread 的存在，縱使兩個 Process 有不同數量的執行緒，仍只能分配到同樣的處理器資源。
 - Kernel-level thread
-    2 個 Process 共有 5 條執行緒，在作業系統能察覺的情況下， Process 1 能獲得 3 x 20% 的處理器資源， Process 2 則獲得剩餘的 40% 處理器資源。
+    2 個 Process 共有 5 條執行緒，在作業系統能察覺的情況下，Process 1 能獲得 3 x 20% 的處理器資源，Process 2 則獲得剩餘的 40% 處理器資源。
 
 ### Thread 的優勢
 
-無論是建立成本或是 Context switch 的成本， Thread 都比 Process 有更顯著的效能。
-不過也因為在同個 Process 底下的 Thread 享有 Code section 以及 Data ，若設計不良可能會造成 Race condition 以及 Critical section 的原因。對於這個部分，會在之後的議題做更詳細的介紹。
+無論是建立成本或是 Context switch 的成本，Thread 都比 Process 有更顯著的效能。
+不過也因為在同個 Process 底下的 Thread 享有 Code section 以及 Data，若設計不良可能會造成 Race condition 以及 Critical section 的原因。對於這個部分，會在之後的議題做更詳細的介紹。
 
 ### 執行緒一定是越多越好嗎?
 
-設計優良的多執行緒程式的確能榨出更多的處理器資源，但多執行緒程式在設計上需要特別小心，錯誤的設計可能會導致整個 Process 被 Block 。此外，建立執行緒以及內文交換都是需要成本的，如果程式的功能非常單一、簡單，將其改寫成多執行緒程式有時候反而會造成性能下降!
+設計優良的多執行緒程式的確能榨出更多的處理器資源，但多執行緒程式在設計上需要特別小心，錯誤的設計可能會導致整個 Process 被 Block。此外，建立執行緒以及內文交換都是需要成本的，如果程式的功能非常單一、簡單，將其改寫成多執行緒程式有時候反而會造成性能下降!
 
 ## Reference
 
