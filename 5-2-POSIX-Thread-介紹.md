@@ -36,7 +36,7 @@ POSIX 的 Semaphore API 可以與 POSIX threads 一同運作，但 Semaphore API
 ### 建立新的執行緒
 
 我們可以利用 POSIX Thread 建立具有一個執行緒以上的 Process，第一個 Thread 會負責運行 `main()` 中的程式碼。若要建立一個以上的執行緒，我們可以使用 `pthread_create` : 
-```c=
+```c
 int pthread_create(pthread_t *thread, const pthread_attr_t *attr,
                    void *(*start_routine) (void *), void *arg);
 ```
@@ -48,7 +48,7 @@ int pthread_create(pthread_t *thread, const pthread_attr_t *attr,
 
 看完 `posix_create` 的定義以後，可以看看以下範例:
 
-```c=
+```c
 #include <stdio.h>
 #include <pthread.h>
 
@@ -67,11 +67,11 @@ int main() {
 ### 等待執行緒完成工作
 
 如果要等待我們建立的執行緒完成工作，需要使用 `pthread_join` : 
-```c=
+```c
 int pthread_join(pthread_t thread, void **retval);
 ```
 查看定義後，進一步改寫原本的程式碼:
-```c=
+```c
 #include <stdio.h>
 #include <pthread.h>
 
@@ -89,7 +89,7 @@ int main() {
 ```
 
 除了上面的範例，我們可以用 `pthread_exit()` 再做一次改寫:
-```c=
+```c
 #include <stdio.h>
 #include <pthread.h>
 
@@ -126,7 +126,7 @@ gcc source.c -pthread -o source
 ### 取消指定的執行緒
 
 PThread 提供了 API，讓我們可以取消已建立的 POSIX Thread。
-```c=
+```c
 int pthread_cancel(pthread_t thread);
 ```
 > 想知道更多細節可以參考[該連結](https://blog.csdn.net/gswjj1/article/details/23302919)。
@@ -134,7 +134,7 @@ int pthread_cancel(pthread_t thread);
 ### exit 和 pthread_exit 的差異
 
 `pthread_exit()` 如果放在 `main()` 函式，是用來確保所有用 POSIX Thread API 建立的執行緒已經完成。
-```c=
+```c
 int main() {
   pthread_t tid1, tid2;
   pthread_create(&tid1, NULL, myfunc, "Jabberwocky");
@@ -146,7 +146,7 @@ int main() {
 }
 ```
 如果不使用 `pthread_exit()` 或是 `pthread_join()` 而直接使用 `exit()`，Process 會在一派發完執行緒後結束 (也就是執行緒根本還沒開始處理任務):
-```c=
+```c
 int main() {
   pthread_t tid1, tid2;
   pthread_create(&tid1, NULL, myfunc, "Jabberwocky");
@@ -175,7 +175,7 @@ int main() {
 
 ### 我可以在執行緒中傳送 Stack pointer 到另一個執行緒嗎?
 可以，但要注意函式的生命週期，考慮以下程式碼:
-```c=
+```c
 pthread_t start_threads() {
   int start = 42;
   pthread_t tid;
@@ -185,7 +185,7 @@ pthread_t start_threads() {
 ```
 等到 `myfunc` 開始執行時，`start_threads()` 的生命早就走到盡頭了!這樣一來，我們根本無法確定原先存放 start 變數內容的記憶體現在存放什麼東西。
 為了避免這個情況發生，我們可以用 `pthread_join` 改寫範例程式:
-```c=
+```c
 void start_threads() {
   int start = 42;
   void *result;
