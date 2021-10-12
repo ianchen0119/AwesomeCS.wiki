@@ -25,8 +25,8 @@ POSIX Threads 是一套符合 [POSIX 標準](https://zh.wikipedia.org/zh-tw/%E5%
 Pthreads API 中大致共有 100 個函式呼叫，全都以 **pthread_** 開頭，並可以分為四類：
 
 - 執行緒管理，例如建立執行緒，等待 (join) 執行緒，查詢執行緒狀態等。
-- Mutex lock: 建立、摧毀、鎖定、解鎖、設置屬性等操作
-- Condition Variable: 建立、摧毀、等待、通知、設置與查詢屬性等操作
+- Mutex lock: 建立、摧毀、鎖定、解鎖、設定屬性等操作
+- Condition Variable: 建立、摧毀、等待、通知、設定與查詢屬性等操作
 - 使用了互斥鎖的執行緒間的同步管理
 
 POSIX 的 Semaphore API 可以與 POSIX threads 一同運作，但 Semaphore API 並非 threads standard 的一部分，其定義在 POSIX.1b, Real-time extensions (IEEE Std 1003.1b-1993) standard 內。
@@ -123,7 +123,7 @@ gcc source.c -pthread -o source
 ./source
 ```
 
-### 取消執行緒
+### 取消指定的執行緒
 
 PThread 提供了 API，讓我們可以取消已建立的 POSIX Thread。
 ```c=
