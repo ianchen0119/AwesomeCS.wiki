@@ -22,19 +22,20 @@ POSIX Threads 是一套符合 [POSIX 標準](https://zh.wikipedia.org/zh-tw/%E5%
 對於函式的流程控制，這部[The Call Stack](https://www.youtube.com/watch?v=Q2sFmqvpBe0)影片有詳細的解說。
 ## 進入正題
 
-Pthreads API 中大致共有 100 個函數調用，全都以 **pthread_** 開頭，並可以分為四類：
+Pthreads API 中大致共有 100 個函式呼叫，全都以 **pthread_** 開頭，並可以分為四類：
 
-- 執行緒管理，例如創建執行緒，等待 ( join ) 執行緒，查詢執行緒狀態等。
-- 互斥鎖（Mutex）：創建、摧毀、鎖定、解鎖、設置屬性等操作
-- 條件變量（Condition Variable）：創建、摧毀、等待、通知、設置與查詢屬性等操作
+- 執行緒管理，例如建立執行緒，等待 (join) 執行緒，查詢執行緒狀態等。
+- Mutex lock: 建立、摧毀、鎖定、解鎖、設置屬性等操作
+- Condition Variable: 建立、摧毀、等待、通知、設置與查詢屬性等操作
 - 使用了互斥鎖的執行緒間的同步管理
-> POSIX 的 Semaphore API 可以和 Pthreads 協同工作，但這並不是 Pthreads 的標準。因而這部分API是以 **sem_** 打頭，而非 **pthread_**。
-> -- [wikipedia](https://zh.wikipedia.org/wiki/POSIX%E7%BA%BF%E7%A8%8B)
+
+POSIX 的 Semaphore API 可以與 POSIX threads 一同運作，但 Semaphore API 並非 threads standard 的一部分，其定義在 POSIX.1b, Real-time extensions (IEEE Std 1003.1b-1993) standard 內。
 
 而本篇文章要介紹的是第一項： 執行緒管理的部分。
-### 創建新的執行緒
 
-我們可以利用 POSIX Thread 創建具有一個執行緒以上的 Process，第一個 Thread 會負責運行 `main()` 中的程式碼。若要創建一個以上的執行緒，我們可以使用 `pthread_create` : 
+### 建立新的執行緒
+
+我們可以利用 POSIX Thread 建立具有一個執行緒以上的 Process，第一個 Thread 會負責運行 `main()` 中的程式碼。若要建立一個以上的執行緒，我們可以使用 `pthread_create` : 
 ```c=
 int pthread_create(pthread_t *thread, const pthread_attr_t *attr,
                    void *(*start_routine) (void *), void *arg);
@@ -65,7 +66,7 @@ int main() {
 
 ### 等待執行緒完成工作
 
-如果要等待我們創建的執行緒完成工作，需要使用 `pthread_join` : 
+如果要等待我們建立的執行緒完成工作，需要使用 `pthread_join` : 
 ```c=
 int pthread_join(pthread_t thread, void **retval);
 ```
@@ -111,9 +112,11 @@ int main() {
 
 ### Compile your code!
 
-本系列都是採用 gcc 作為 C 語言的編譯器，若使用到 Pthread 必須在編譯時添加參數: `-lpthread`。
+> 感謝高魁良前輩的補充，使用 `-lpthread` 僅連結 pthread library，而不會對對 thread 的編譯設定進行最佳化，導致 `pre-defined macros` 會無法使用。
+
+本系列都是採用 gcc 作為 C 語言的編譯器，若使用到 Pthread 必須在編譯時添加參數: `-pthread`。
 ```
-gcc source.c -lpthread -o source
+gcc source.c -pthread -o source
 ```
 編譯完成後，便可以啟動可執行檔。
 ```
@@ -130,7 +133,7 @@ int pthread_cancel(pthread_t thread);
 
 ### exit 和 pthread_exit 的差異
 
-`pthread_exit()` 如果放在 `main()` 函式，是用來確保所有用 POSIX Thread API 創建的執行緒已經完成。
+`pthread_exit()` 如果放在 `main()` 函式，是用來確保所有用 POSIX Thread API 建立的執行緒已經完成。
 ```c=
 int main() {
   pthread_t tid1, tid2;
@@ -142,7 +145,7 @@ int main() {
   // However process will continue to exist until both threads have finished
 }
 ```
-如果不使用 `pthread_exit()` 或是 `pthread_join()` 而直接使用 `exit()`，你的 Process 會在一派發完執行緒後結束(也就是執行緒根本還沒開始處理任務):
+如果不使用 `pthread_exit()` 或是 `pthread_join()` 而直接使用 `exit()`，Process 會在一派發完執行緒後結束 (也就是執行緒根本還沒開始處理任務):
 ```c=
 int main() {
   pthread_t tid1, tid2;
