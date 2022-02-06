@@ -86,6 +86,7 @@ RISC-V 是由 UC Berkeley 發展的 ISA，其官方規格書僅有 200 多頁的
 - [Shell](https://github.com/ianchen0119/AwesomeCS/wiki/Shell)
 - [淺談特權模式與模式切換](https://github.com/ianchen0119/AwesomeCS/wiki/%E6%B7%BA%E8%AB%87%E7%89%B9%E6%AC%8A%E6%A8%A1%E5%BC%8F%E8%88%87%E6%A8%A1%E5%BC%8F%E5%88%87%E6%8F%9B)
 - [Microkernel](https://github.com/ianchen0119/AwesomeCS/wiki/Microkernel)
+- [實作系統呼叫與簡易的 Shell](https://github.com/ianchen0119/AwesomeCS/wiki/%E5%AF%A6%E4%BD%9C%E7%B3%BB%E7%B5%B1%E5%91%BC%E5%8F%AB%E8%88%87%E7%B0%A1%E6%98%93%E7%9A%84-Shell)
 
 
 ### 並行程式設計 (使用 C 語言)
