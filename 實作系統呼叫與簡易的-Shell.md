@@ -37,6 +37,7 @@ pid_t fork(void);
 > 若 User space 的應用程式調用了系統呼叫，作業系統便會從 User space 切換至 Kernel space。
 
 要滿足這樣的需求，我們可以使用系統中斷：
+
 ![](https://i.imgur.com/zmuknQr.png)
 
 看到 `Interrupt = 0` & `Exception = 11` 所對應到的描述 **Environment call from M-mode**，要產生 Environment call 只要使用 `ecall` 即可。
