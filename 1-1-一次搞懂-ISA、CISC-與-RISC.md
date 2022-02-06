@@ -1,6 +1,6 @@
 1945 年 6 月 30 日，Von Neumann 與他的工作夥伴因為曼哈頓工程中使用到了大量的運算，所以採用了當時最先進的電腦 Mark I 和 ENIAC 以達到運算需求。
 在使用 Mark I 和 ENIAC 的過程中，他意識到了儲存程序的重要性，從而提出了儲存程序邏輯架構。
-> Von Neumann 在他的論文: First Draft of a Report on the EDVAC 中提出了儲存程序邏輯架構，因為論文中將該架構命名為 Von Neumann architecture，所以這個名詞幾乎與 Von Neumann 劃上等號。
+> Von Neumann 在他的論文: First Draft of a Report on the EDVAC 中提出了儲存程序邏輯架構，後人依據該論文的想法和經驗將儲存程序邏輯架構稱為 Von Neumann architecture。
 
 ## Von Neumann architecture
 
