@@ -55,9 +55,10 @@ RISC-V 架構有規定，系統平台必須要有一個計時器。並且，該�
 > 補充:
 > 我們可以在 CSR Register 的介紹中看到，mtime 以及 mtimecmp 並沒有被歸類在 CSR 暫存器中而是被放在 Memory address mapped 類，這是因為 RISC-V 並沒有定義這兩個暫存器的 Memory mapped address，具體位址交給 SoC 的系統製造商決定。
 ### Software Interrupt
-> 诶斗...如同字面上的意思，就是軟體自己造成的中斷。
+> 軟體觸發的中斷。
 
-該中斷是否屏蔽由 MIE Register 的 MSIE 域控制，等待標誌則反映在 MSIP 域上。
+- 軟體中斷是否被系統受理由 MIE Register 的 MSIE 域控制（1 為 Enable，0 為 Disable）。
+- 若硬體執行緒將 MSIP 寫入 1 會觸發 Machine Mode 的軟體中斷，當中斷處理完畢後，必須再將 MSIP 歸 0。
 
 ### Debug Interrupt
 該中斷用於 Debugger 的實作。
