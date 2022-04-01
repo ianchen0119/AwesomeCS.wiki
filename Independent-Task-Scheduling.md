@@ -34,7 +34,14 @@ Rate-Monotonic Sheduling (RM) 又稱 Fixed-Priority Scheduling。
 - Task C(2, 9)
 
 對 priority 最小的 Task B 來說，它的 critical instance 會在 Time t = 18 時出現。
- 
+
+#### Interference
+
+![](https://i.imgur.com/99CSsBt.png)
+
+- 對於 Ti 的第一個週期來說，它有可能會被比它要高優先權的任務干擾。
+- 至於為何要取 ceiling function 是因為任務不一定要等到下一個完整週期才會加進來。
+
 ### Response time analysis
 在 critical instance 的 `T(i)` 的 job 的回應時間可以被 recursive function 計算：
 
@@ -62,3 +69,10 @@ Task set = {T1(2,5), T2(2,7), T3(3,8)}
 - 如果 response time 於 Rn 收斂，則 first lowest-priority job 會在 Rn 完成。
 - 如果 Rn 早於 Pn，則 first lowest-priority job 會在它的 critical instance 碰上 deadline。
 - 由於 job 在 critical instance 存活下來，我們可以確保它永遠會滿足任何 task 層面的 deadline。
+
+#### Time complixity
+這樣的估算方法非常浪費時間，時間複雜度高達 **O(n^2 * Pn)**。
+- 如果任務週期很小並且相互優先時會非常慢。
+- RMA 更適合應用在 static systems。
+
+### trivial shedulability test
