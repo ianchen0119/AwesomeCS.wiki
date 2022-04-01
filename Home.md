@@ -99,6 +99,9 @@ RISC-V 是由 UC Berkeley 發展的 ISA，其官方規格書僅有 200 多頁的
 - [並行程式的潛在問題(二)](https://github.com/ianchen0119/AwesomeCS/wiki/5-4-%E4%B8%A6%E8%A1%8C%E7%A8%8B%E5%BC%8F%E7%9A%84%E6%BD%9B%E5%9C%A8%E5%95%8F%E9%A1%8C(%E4%BA%8C))
 - [並行程式的潛在問題(三)](https://github.com/ianchen0119/AwesomeCS/wiki/5-5-%E4%B8%A6%E8%A1%8C%E7%A8%8B%E5%BC%8F%E7%9A%84%E6%BD%9B%E5%9C%A8%E5%95%8F%E9%A1%8C(%E4%B8%89))
 
+## RTOS associated resource
+- [Independent Task Scheduling](https://github.com/ianchen0119/AwesomeCS/wiki/Independent-Task-Scheduling)
+
 ## 推薦教材 & 好文分享
 
 - [「你所不知道的 C 語言」系列講座](https://hackmd.io/@sysprog/c-programming?type=view)
