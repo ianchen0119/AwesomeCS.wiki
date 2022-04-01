@@ -17,4 +17,6 @@
 
 ## Rate-Monotonic Sheduling
 Rate-Monotonic Sheduling (RM) 又稱 Fixed-Priority Scheduling。
+### System Model
+![](https://i.imgur.com/ijvoP0O.png)
  
