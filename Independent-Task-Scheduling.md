@@ -54,6 +54,8 @@ Task set = {T1(2,5), T2(2,7), T3(3,8)}
 - R0 = 2 + 2 + 3 = 7 ≤ 8 (pass)
 - R1 = 2 * ┌7/5┐ + 2 * ┌7/7┐ + 3 * ┌7/8┐ = 9 > 8 (failed)
 
+> Response Time 需要算到前後兩次都沒有增加為止，舉例來說：如果 R0 是 6，R1 也是 6，前後並沒有增加，那我們就能確定之後的 Response Time 不會再增加。
+
 由於 T3 的 R1 超出時間，所以可以認定這個 Task Set 是 non-schedulable。
 
 #### Proof
