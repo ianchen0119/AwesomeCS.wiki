@@ -43,7 +43,7 @@ Rate-Monotonic Sheduling (RM) 又稱 Fixed-Priority Scheduling。
 #### Theorem
 若一個任務集 {T1, T2, T3, ..., Tn} 可以被排程，則代表該任務集當中的每一個任務的 worst-case response time 都小於它們各自的 period。
 
-### Example
+#### Example
 Task set = {T1(2,5), T2(2,7), T3(3,8)}
 #### For T1
 - R0 = 2 ≤ 5 (pass)
@@ -53,3 +53,10 @@ Task set = {T1(2,5), T2(2,7), T3(3,8)}
 #### For T3
 - R0 = 2 + 2 + 3 = 7 ≤ 8 (pass)
 - R1 = 2 * ┌7/5┐ + 2 * ┌7/7┐ + 3 * ┌7/8┐ = 9 > 8 (failed)
+
+由於 T3 的 R1 超出時間，所以可以認定這個 Task Set 是 non-schedulable。
+
+#### Proof
+- 如果 response time 於 Rn 收斂，則 first lowest-priority job 會在 Rn 完成。
+- 如果 Rn 早於 Pn，則 first lowest-priority job 會在它的 critical instance 碰上 deadline。
+- 由於 job 在 critical instance 存活下來，我們可以確保它永遠會滿足任何 task 層面的 deadline。
