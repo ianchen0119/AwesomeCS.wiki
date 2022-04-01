@@ -27,7 +27,7 @@ Rate-Monotonic Sheduling (RM) 又稱 Fixed-Priority Scheduling。
 - 在這個 Case 下，要趕上 `J(i,c)` 的難度是最大的。
 - 也就是說，如果 `J(i,c)` 能在這個 Case 下趕上 deadline，那之後釋放 `T(i)` 的 job 都能夠被順利完成。
 
-### Theorem
+#### Theorem
 `T(i)` 的 critical instance 會在所有更高優先權的 job 與它的 job 被釋出時出現，比如說，現在有 3 個 Task，分別是：
 - Task A(1, 3)
 - Task B(3, 6)
@@ -35,3 +35,21 @@ Rate-Monotonic Sheduling (RM) 又稱 Fixed-Priority Scheduling。
 
 對 priority 最小的 Task B 來說，它的 critical instance 會在 Time t = 18 時出現。
  
+### Response time analysis
+在 critical instance 的 `T(i)` 的 job 的回應時間可以被 recursive function 計算：
+
+![](https://i.imgur.com/RkZ3EfE.png)
+
+#### Theorem
+若一個任務集 {T1, T2, T3, ..., Tn} 可以被排程，則代表該任務集當中的每一個任務的 worst-case response time 都小於它們各自的 period。
+
+### Example
+Task set = {T1(2,5), T2(2,7), T3(3,8)}
+#### For T1
+- R0 = 2 ≤ 5 (pass)
+#### For T2
+- R0 = 2 + 2 = 4 ≤7 (pass)
+- R1 = 2 * ┌4/5┐+2 * ┌4/7┐ = 4 ≤ 7 (pass)
+#### For T3
+- R0 = 2 + 2 + 3 = 7 ≤ 8 (pass)
+- R1 = 2 * ┌7/5┐ + 2 * ┌7/7┐ + 3 * ┌7/8┐ = 9 > 8 (failed)
