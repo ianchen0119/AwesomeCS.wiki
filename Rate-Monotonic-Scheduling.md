@@ -70,9 +70,48 @@ Task set = {T1(2,5), T2(2,7), T3(3,8)}
 - 如果 Rn 早於 Pn，則 first lowest-priority job 會在它的 critical instance 碰上 deadline。
 - 由於 job 在 critical instance 存活下來，我們可以確保它永遠會滿足任何 task 層面的 deadline。
 
-#### Time complixity
+#### Time complexity
 這樣的估算方法非常浪費時間，時間複雜度高達 **O(n^2 * Pn)**。
 - 如果任務週期很小並且相互優先時會非常慢。
 - RMA 更適合應用在 static systems。
 
-### trivial shedulability test
+### Utilization test
+我們先假設一個估量方法：
+- 如果滿足以下兩個條件，系統一定能處理這個 task set：
+  - 只有一個 task
+  - c/p ≤ 1，也就是說 CPU 使用率未滿
+  - 超低的時間複雜度 `O(1)`
+  - 這樣做過於**悲觀**
+
+基於這個估量方式，如果更進一步去考慮多個任務的 Case，就是 **Utilization Test**。
+#### Definition
+1\. Utilization factor
+Task 的 utilization factor 為 `c/p`。
+
+2\. 一個 task set {T1, T2, T3, ..., Tn} 的 utilization factor 為：
+
+![](https://i.imgur.com/bX1AZ6C.png)
+
+3\. 如果 total utilization 超過 1，那這個 task set 一定不可排。
+
+#### Theorem
+如果滿足下方的條件，那麼這個 task set 一定能被 RMS 排程：
+
+![](https://i.imgur.com/GbWlMsT.png)
+
+- 當 task set 的 total utilization 小於 U(n) 估量的結果，那麼 task set 是一定可被 RM 排程的。
+- 時間複雜度 O(n) 是可以接受的。
+
+當 U(n) 的 ｎ 非常大，U(n) 會非常接近 `0.68`：
+
+![image](https://user-images.githubusercontent.com/42661015/161369806-5a19d614-256f-4855-a812-25b04f96cb4c.png)
+
+#### Example
+假設一個 Task Set = {T1(1,3), T2(2,5)}：
+- 它們的 utilization 分別為 １／３ 與 2/5，加總後為 0.73。
+- 0.73 小於 U(2) = 0.828，所以這個 task set 能被 RM 排程。
+
+#### 缺點
+雖然 Utilization test 提供一個更高效的測試方法，但是這個方法是存在誤差的：
+ - 即使 Test 告知該 task set 不可排，但是這個 task set 仍可能是可排的。
+ - 因此，Utilization Test 只能保證當一個 Task set 通過測試那一定是可排程的。
