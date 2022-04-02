@@ -104,6 +104,8 @@ RISC-V 是由 UC Berkeley 發展的 ISA，其官方規格書僅有 200 多頁的
 ### Independent Task Scheduling
 - [Rate-Monotonic Scheduling](https://github.com/ianchen0119/AwesomeCS/wiki/Rate-Monotonic-Scheduling)
 - [Earliest-Deadline First](https://github.com/ianchen0119/AwesomeCS/wiki/Earliest-Deadline-First)
+### UCOSII
+- [System concepts](https://github.com/ianchen0119/AwesomeCS/wiki/UCOSII-System-Concepts)
 
 ## 推薦教材 & 好文分享
 
