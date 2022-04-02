@@ -103,4 +103,40 @@ uC/OS-2 定義了五個 task 狀態：
 - ISR 用於處理這些 event，並且在處理完畢後回到：
   - Interrupted task (in non-preemptive kernel)
   - The highest-priority ready task (in preemptive kernel)
+#### Nested Interrupts
+已在前面的文章探討過，不詳述：
+![image](https://user-images.githubusercontent.com/42661015/161373156-551150a8-1c02-4727-be63-cada6aec85e2.png)
+#### Interrupt Latency
+```
+interrupt latency =
+the time length of interrupt disabling + 
+Time to start executing the first instruction in the ISR
+```
 
+### ISR Processing Time
+- 在多數狀態下，ISR 必須要：
+  - 儲存當前 Task 的 context。
+  - 識別 Interrupt 的種類。
+  - 獲得 Interrupting device 的資訊。
+  - 恢復 task execution。
+- ISR 應該越短越好：
+  - ISR 會帶來非同步的、額外的 time overhead。
+  - 不要在 ISR 做 big job，應該讓 worker task 去做 follow-ups。
+
+![image](https://user-images.githubusercontent.com/42661015/161373339-903c7963-730b-4be7-85f4-767aad053258.png)
+
+### Clock Tick
+- 定期的 hardware event（由 timer 引發的中斷）。
+- 可以看成一個系統的心跳。
+- 更高的 tick rate 會帶來：
+  - 更高的靈敏度。
+  - 更高的 ctxsw 頻率。
+- UCOSII 提供 `OSTimeDly()` 讓一個 Task 等待 n 個 ticks 後回到 ready 狀態。
+
+### Memory Requirements
+- RAM usage = code segment + data (global variables) + stack
+- 我們必須確保 Task 有足夠的空間：
+  - 將 Large arrays 以及 structures 設置成 local variables。
+  - Recursive function calls 會佔用大量的 stack 空間，如果 overflow 會產生無法預期的執行結果。
+  - ISR nesting 也會消耗大量的 stack 空間。
+  - Function calls 帶有太多 arguments：如果暫存器不夠放，剩下的參數會放在 stack 上。
