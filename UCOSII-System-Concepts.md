@@ -80,3 +80,27 @@ uC/OS-2 定義了五個 task 狀態：
 6. When the task code completes, it calls a service provided by the kernel to relinquish the CPU to another task.
 7. The new higher priority task, then executes to handle the event signaled by the ISR.
 
+### Preemptive Kernels
+- Preemptive kernel 具有更靈敏的反應 
+- A ready, high-priority task gains control of the CPU instantly
+- ISR 處理完畢後不一定會返回到 interrupted task。
+- task-task 與 task-ISR race 都存在。
+
+![image](https://user-images.githubusercontent.com/42661015/161372931-d3a20bd3-8a88-49a9-bdf6-75f2533a63ca.png)
+
+1. A task is executing but interrupted.
+2. If interrupts are enabled, the CPU vectors (jumps) to the ISR.
+3. The ISR handles the event and makes a higher priority task ready to run. Upon completion of the ISR, a service provided by the kernel is invoked. (i.e., a function that the kernel provides is called).
+4. This function knows that a more important task has been made ready to run, and thus, instead of returning to the interrupted task, the kernel performs a context switch and executes the code of the more important task. When the more important task is done, another function that the kernel provides is called to put the task to sleep waiting for the event (i.e., the ISR) to occur.
+5. The kernel then sees that a lower priority task needs to execute, and another context switch is done to resume execution of the interrupted task.
+
+### Interrupts
+- 一般來說，Interrupt 是用來通知 CPU 的 hardware asynchronous event：
+  - clock tick（時間中斷）
+  - I/O events（可能是 Keyboard、USB Device 或是網卡等等）
+  - hardware errors
+- 進入 ISR 之前需要先保存 Interrupted task 的 context。
+- ISR 用於處理這些 event，並且在處理完畢後回到：
+  - Interrupted task (in non-preemptive kernel)
+  - The highest-priority ready task (in preemptive kernel)
+
