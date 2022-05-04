@@ -52,7 +52,7 @@ cache = ["cache_set", "cache_set", "cache_set"]
 ```
 ## Cache 的存取
 
-因為成本上的考量，Cache 的大小都是有限的，所以要
+因為成本上的考量，Cache 的大小都是有限的，所以要設計快取機制來決定哪些 Data 需要被快取。
 
 ### Direct Mapped Cache
 
