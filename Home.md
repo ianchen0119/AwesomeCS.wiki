@@ -1,8 +1,8 @@
-Welcome to AwesomeCS wiki page, this wiki is established by Ian Chen, cause Ian hopes all you guys can know deeper about Computer Science via this wiki page.
-
 ![](https://i.imgur.com/Dxhq5DX.png)
 
-> 此 Wiki 尚在構建中，構建進度可以參考 [AwesomeCS/issues/1](https://github.com/ianchen0119/AwesomeCS/issues/1)。
+> 本文件已出版為實體書籍，如果覺得寫得不錯歡迎購買支持唷！
+> ![RISC-V-book](https://user-images.githubusercontent.com/42661015/185540971-3007881c-02ec-4b41-984b-ccb946466243.jpg)
+> - [購買連結](https://www.tenlong.com.tw/products/9786263332188?list_name=p-r-zh_tw)
 
 ## 緣起
 在 2020 年底，隨著推甄告一段落，閒來無事的我看到了一個有趣的東西:由金門大學資工系陳鍾誠教授開源的作業系統專案: [mini risc-v os](https://github.com/cccriscv/mini-riscv-os/blob/master/01-HelloOs/Makefile) 以及麻省理工學院開發的 xv6 os。
